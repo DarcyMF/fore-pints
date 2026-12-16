@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173a2e">
+<meta name="theme-color" content="#0a7d43">
 <title>Fore Pints · Play</title>
-<meta name="claude:search" content="The Fore Pints pub golf scorecard. Set up pubs with a drink and par, add players, count sips with plus and minus buttons, add penalties or skips, and see a ranked leaderboard. Traditional pub look in bottle green, gold and cream with a chalkboard leaderboard.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E %3Crect width='120' height='120' rx='22' fill='%23173a2e'/%3E %3Crect x='8' y='8' width='104' height='104' rx='16' fill='none' stroke='%23c9a24b' stroke-width='3'/%3E %3Cpath d='M38 56 H82 L77 96 H43 Z' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linejoin='round'/%3E %3Cpath d='M58 88 V24' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M61 22 L86 32 L61 42 Z' fill='%23c9a24b'/%3E %3C/svg%3E">
+<meta name="claude:search" content="The Fore Pints pub golf scorecard. Set up pubs with a drink and par, add players, count sips with plus and minus buttons, add penalties or skips, and see a ranked leaderboard. Bright green and white design on light grey with heavy sans headings and a dark leaderboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E %3Crect width='120' height='120' rx='22' fill='%230a7d43'/%3E %3Crect x='8' y='8' width='104' height='104' rx='16' fill='none' stroke='%23ffffff' stroke-width='3'/%3E %3Cpath d='M38 56 H82 L77 96 H43 Z' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linejoin='round'/%3E %3Cpath d='M58 88 V24' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M61 22 L86 32 L61 42 Z' fill='%23ffffff'/%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#173a2e;--redt:#173a2e;--ox:#8a2432;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#e3d9c2;--board:#1e2523;--row:#283130;--gold:#c9a24b;--silver:#c9ced6;--bronze:#c8895a;--pop:cubic-bezier(.34,1.56,.64,1);--hd:"DM Serif Display",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
@@ -137,13 +137,25 @@ nav button[aria-current=true]{background:var(--cream);color:var(--red)}
 .s.o{color:#e8907f}
 .cnt{background:var(--ox)}
 .board h1{color:var(--cream)}
+
+:root{--red:#0a7d43;--redt:#0a7d43;--ox:#c4321a;--cream:#ffffff;--paper:#ffffff;--ink:#201e1d;--ink2:#5c5858;--ground:#f3f2f2;--line:#e2dfdf;--gold:#f2c14e;--hd:"Archivo",system-ui,sans-serif}
+:focus-visible{outline-color:#0a7d43}
+h1,h2,h3,.word,.pl .nm,.ctr output,.rk,.lr b,.lr .s,.r .k,.opt span:last-child{font-weight:800;letter-spacing:-.03em}
+.word{color:#fff;font-style:italic;letter-spacing:-.02em;font-size:19px}
+header{border-bottom:0}
+.undo{color:#fff;border-color:rgb(255 255 255/.6)}
+.hole .d,.hrow{color:#e6f4ec}
+.ctr button{background:#eceaea}
+.ctr .plus{background:var(--red);color:#fff}
+.board h1{color:#fff}
+.s.u{color:#f2c14e}
 </style>
 </head>
 <body>
 <header>
   <div class="in top">
     <a class="brand" href="index.html" aria-label="Fore Pints home">
-      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg>
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#0a7d43"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#ffffff"/></svg>
       <span class="word">Fore Pints</span>
     </a>
     <button class="undo" id="undo" type="button">Undo</button>
