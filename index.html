@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fore Pints</title>
+<meta name="claude:search" content="Fore Pints is a pub golf scorecard app for running a pub golf night on one phone. Set up a course of pubs with a drink and par for each hole, add players and penalty rules, then tap to count sips, add penalties or skips, and watch a live leaderboard with gold, silver and bronze. Bold red and white design with heavy lettering, outlined cards, bouncy buttons and confetti. Also known as a bar crawl golf scorer or drinking game tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%20role%3D%22img%22%20aria-label%3D%22Fore%20Pints%20logo%3A%20a%20pint%20glass%20with%20a%20golf%20flag%20in%20the%20foam%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%23ec3013%22/%3E%20%3Cellipse%20cx%3D%2260%22%20cy%3D%22106%22%20rx%3D%2224%22%20ry%3D%224%22%20fill%3D%22%23000%22%20opacity%3D%22.2%22/%3E%20%3Cpath%20d%3D%22M33%2048%20L87%2048%20L80%20102%20Q60%20108%2040%20102%20Z%22%20fill%3D%22%23f2c14e%22/%3E%20%3Cpath%20d%3D%22M60%2048%20L87%2048%20L80%20102%20Q70%20105%2060%20105%20Z%22%20fill%3D%22%23e0a432%22/%3E%20%3Cpath%20d%3D%22M41%2062%20L45%2096%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%20%3Cpath%20d%3D%22M33%2048%20L87%2048%20L80%20102%20Q60%20108%2040%20102%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23201e1d%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cline%20x1%3D%2272%22%20y1%3D%2244%22%20x2%3D%2272%22%20y2%3D%2212%22%20stroke%3D%22%23201e1d%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M72%2012%20L98%2020%20L72%2028%20Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23201e1d%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M28%2050%20Q28%2036%2042%2039%20Q50%2028%2062%2035%20Q76%2028%2090%2042%20Q94%2052%2086%2055%20L34%2055%20Q26%2055%2028%2050Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23201e1d%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%20%3Ccircle%20cx%3D%2246%22%20cy%3D%2276%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%20%3Ccircle%20cx%3D%2266%22%20cy%3D%2288%22%20r%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%20%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#ec3013;--redt:light-dark(#ae1800,#ff6a4f);--ink:light-dark(#201e1d,#f3f2f2);--ink2:light-dark(#605d5d,#bab6b6);--ground:light-dark(#f3f2f2,#141212);--card:light-dark(#fff,#1f1b1b);--line:light-dark(#201e1d,#4a4242);--fill:light-dark(#eae7e7,#2b2626);--board:#121010;--row:#1b1818;--bline:#2b2727;--bmute:#8f8a8a;--gold:#f2c14e;--silver:#c9ced6;--bronze:#d99560;--pop:cubic-bezier(.34,1.56,.64,1);--wide:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:var(--wide);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:var(--fill);font-weight:700;transition:transform .25s var(--pop)}
+button:active{transform:scale(.92)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);width:100%}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--wide);font-weight:900;font-stretch:125%;font-size:24px;letter-spacing:-.05em;text-transform:uppercase;font-style:italic;flex:none}.mark{width:38px;height:38px;flex:none;border-radius:10px;box-shadow:0 0 0 2px #fff}
+.gname{flex:1;font-weight:600;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+@media(max-width:480px){.gname{visibility:hidden}.logo{font-size:21px}}
+.undo{background:#fff;color:#ae1800;border-radius:12px}
+nav{display:flex;gap:4px;padding-bottom:12px}
+nav button{flex:1;background:rgb(0 0 0/.14);color:#fff;border-radius:12px;padding:0 6px}
+nav button[aria-current=true]{background:#fff;color:#ae1800}
+.hero{background:var(--red);color:#fff;padding-block:8px 28px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,130px);gap:16px;align-items:end}
+.hero .n{font-weight:700;opacity:.9}
+.hero h2{font-size:clamp(38px,9vw,64px);margin:6px 0 4px}
+.hero .drink{font-size:19px;font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font-weight:700;font-size:15px}
+.tag.solid{background:var(--board);color:#fff}
+.tag.line{border:2px solid #fff}
+.hero svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hnav{display:flex;gap:8px;margin-top:18px;grid-column:1/-1}
+.hnav button{flex:1;background:rgb(0 0 0/.18);color:#fff}
+.hnav .go{background:#fff;color:#ae1800}
+.dots{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px}
+.dots button{flex:none;width:44px;padding:0;border-radius:50%;background:var(--card);border:2px solid var(--line);font-family:var(--wide);font-weight:800}
+.dots .done{background:var(--ink);color:var(--ground)}
+.dots .on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.12)}
+.players{display:grid;gap:14px;margin-top:12px}
+.pl{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--line)}
+.ph{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--wide);font-weight:900;font-size:17px;color:#fff}
+.ph .who{flex:1}
+.ph b{font-family:var(--wide);font-weight:800;font-size:21px;letter-spacing:-.03em;display:block;line-height:1.1}
+.ph .tot{color:var(--ink2);font-size:14px}
+.badge{font-family:var(--wide);font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;background:var(--fill);white-space:nowrap}
+.badge.b-under{background:var(--gold);color:#201e1d}
+.badge.b-par{background:var(--ink);color:var(--ground)}
+.badge.b-over{background:var(--red);color:#fff}
+.ctr{display:flex;gap:10px;align-items:center;margin-top:12px}
+.big{width:62px;min-height:58px;font-size:30px;padding:0;border:2px solid var(--line);background:var(--card)}
+.big.plus{background:var(--red);border-color:var(--red);color:#fff}
+.ctr output{font-family:var(--wide);font-weight:900;font-size:42px;min-width:2ch;text-align:center;display:inline-block;letter-spacing:-.04em}
+.ctr .lab{color:var(--ink2);font-size:14px;flex:1;font-weight:600}
+.skip{border:2px solid var(--line);background:transparent}
+.skip.on{background:var(--ink);color:var(--ground)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{min-height:38px;border-radius:999px;font-size:14px;background:transparent;border:2px solid var(--fill);color:var(--ink2);padding:0 12px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#201e1d}
+.pop{animation:pop .4s var(--pop)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.fly{position:fixed;z-index:20;font-family:var(--wide);font-weight:900;font-size:22px;color:var(--red);pointer-events:none;animation:fly .8s ease-out forwards}
+@keyframes fly{to{transform:translateY(-60px);opacity:0}}
+.note{color:var(--ink2);font-size:14px;margin-top:16px}
+.boardwrap{padding-block:20px 0}
+.board{background:var(--board);color:#fff;border-radius:20px;padding:20px 16px;overflow:hidden}
+.board h2{font-size:clamp(32px,7vw,48px);margin:0 4px 6px}
+.board .sub0{color:var(--bmute);margin:0 4px 16px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--row);border-radius:14px;padding:12px;margin-top:8px;animation:slide .5s var(--pop) both}
+@keyframes slide{from{transform:translateY(16px);opacity:0}}
+.rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--wide);font-weight:900;font-size:20px;background:var(--bline);color:#fff}
+.r1 .rk{background:var(--gold);color:#201e1d}.r2 .rk{background:var(--silver);color:#201e1d}.r3 .rk{background:var(--bronze);color:#201e1d}
+.r1{outline:2px solid var(--gold)}
+.row .nm{font-family:var(--wide);font-weight:800;font-size:20px;letter-spacing:-.03em}
+.row .sub{color:var(--bmute);font-size:14px}
+.row .tp{font-family:var(--wide);font-weight:900;font-size:34px;letter-spacing:-.04em}
+.tp.under{color:var(--gold)}.tp.over{color:#ff6a4f}
+.bar{height:6px;border-radius:3px;background:var(--bline);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+h3{font-size:28px;margin:28px 0 12px}
+.scroll{overflow-x:auto;background:var(--card);border:2px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--fill);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th{color:var(--ink2);font-size:14px}
+td.under{background:var(--gold);color:#201e1d;font-weight:800}
+td.over{color:var(--redt);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.primary{background:var(--red);color:#fff}
+.ghost{background:transparent;border:2px solid var(--line)}
+.list{display:grid;gap:8px}
+.li{display:grid;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
+.li.h{grid-template-columns:2em minmax(0,1.3fr) minmax(0,1fr) 6.5em auto}
+.li.p{grid-template-columns:40px minmax(0,1fr) auto}
+.li.r{grid-template-columns:minmax(0,1fr) 5.5em auto}
+.li .k{font-family:var(--wide);font-weight:900;color:var(--red);text-align:center;font-size:20px}
+.li .btns{display:flex;gap:4px}
+.li .btns button{padding:0;width:44px;background:var(--fill)}
+@media(max-width:600px){.li.h{grid-template-columns:2em minmax(0,1fr) 6.5em}.li.h [data-f=pub]{grid-column:2/4}.li.h .dr{grid-column:2/3}.li.h .btns{grid-column:2/4;justify-content:flex-end}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,92px)}}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+.setup{padding-block:20px 0}
+.empty{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;box-shadow:4px 4px 0 var(--line)}
+.empty h2{font-size:34px;margin-bottom:8px}
+dialog{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:22px;max-width:min(420px,92vw);box-shadow:6px 6px 0 var(--line)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog h3{margin-top:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--board);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.35s var(--pop);max-width:calc(100vw - 32px);text-align:center;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:25;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+main{padding-bottom:60px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf,.fly{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top"><span class="logo"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+  <rect width="120" height="120" rx="28" fill="#ec3013"/>
+  <ellipse cx="60" cy="106" rx="24" ry="4" fill="#000" opacity=".2"/>
+  <path d="M33 48 L87 48 L80 102 Q60 108 40 102 Z" fill="#f2c14e"/>
+  <path d="M60 48 L87 48 L80 102 Q70 105 60 105 Z" fill="#e0a432"/>
+  <path d="M41 62 L45 96" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M33 48 L87 48 L80 102 Q60 108 40 102 Z" fill="none" stroke="#201e1d" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="72" y1="44" x2="72" y2="12" stroke="#201e1d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 12 L98 20 L72 28 Z" fill="#fff" stroke="#201e1d" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M28 50 Q28 36 42 39 Q50 28 62 35 Q76 28 90 42 Q94 52 86 55 L34 55 Q26 55 28 50Z" fill="#fff" stroke="#201e1d" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="46" cy="76" r="2.5" fill="#fff" opacity=".8"/>
+  <circle cx="66" cy="88" r="2" fill="#fff" opacity=".8"/>
+</svg><span>Fore Pints</span></span><span class="gname" id="gname"></span><button class="undo" id="undo" type="button">Undo</button></div>
+  <div class="wrap"><nav id="tabs">
+    <button type="button" data-tab="play">Play</button>
+    <button type="button" data-tab="board">Leaderboard</button>
+    <button type="button" data-tab="setup">Setup</button>
+  </nav></div>
+</header>
+<main id="v"><p class="wrap">Loading scorecard…</p></main>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgB"></p><div class="acts"><button type="button" class="ghost" id="dlgNo">Cancel</button><button type="button" class="primary" id="dlgYes">Yes</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KEY='pubgolf.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const SKIP=3;
+const COLS=['#ec3013','#201e1d','#e89a1c','#2f5bea','#d6409f','#12a06e','#7a3cf0'];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+
+function sample(){
+  const holes=[['The Royal Oak','Pint of lager',3],['The Crown','Cider',3],['Fox & Hounds','Glass of wine',2],['The Anchor','Vodka lime soda',2],['Red Lion','Pint of stout',4],['The Railway','Shot',1],['The Plough','Schooner',2],['The George','Cocktail',3],['Kings Arms','Pint of your choice',3]].map(([pub,drink,par])=>({id:uid(),pub,drink,par}));
+  const players=['Sam','Priya','Jordan','Mia','Tom'].map(name=>({id:uid(),name}));
+  const rules=[['Spilt drink',1],['Toilet break',2],['Wrong hand',1],['Phone out',1],['Bonus',-1]].map(([label,pts])=>({id:uid(),label,pts}));
+  const scores={};
+  const demo=[[3,2,2],[2,3,1],[4,3,3],[3,4,2],[2,2,2]];
+  players.forEach((p,i)=>{scores[p.id]={};demo[i].forEach((s,j)=>{scores[p.id][holes[j].id]={s,p:[],skip:false}})});
+  scores[players[2].id][holes[1].id].p=[rules[0].id];
+  scores[players[3].id][holes[0].id].p=[rules[1].id];
+  scores[players[1].id][holes[2].id].p=[rules[4].id];
+  return {name:'Friday pub golf',holes,players,rules,scores,cur:3,tab:'play',sample:true};
+}
+
+let S, hist=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const t=localStorage.getItem(KEY);return t?JSON.parse(t):null}catch(e){return null}}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
+
+const rule=id=>S.rules.find(r=>r.id===id);
+function ent(pid,hid){const a=S.scores[pid]||(S.scores[pid]={});return a[hid]||(a[hid]={s:0,p:[],skip:false})}
+function peek(pid,hid){return S.scores[pid]?.[hid]}
+function played(e){return !!e&&(e.skip||e.s>0)}
+function hscore(e,h){
+  if(!played(e))return null;
+  const pen=e.p.reduce((a,id)=>a+(rule(id)?.pts||0),0);
+  return Math.max(0,(e.skip?h.par+SKIP:e.s)+pen);
+}
+function totals(p){
+  let st=0,par=0,n=0;
+  for(const h of S.holes){const v=hscore(peek(p.id,h.id),h);if(v!==null){st+=v;par+=h.par;n++}}
+  return {st,par,n,tp:st-par};
+}
+const fp=n=>n===0?'E':(n>0?'+'+n:'−'+Math.abs(n));
+const cls=n=>n<0?'under':n>0?'over':'';
+const pts=n=>n>0?'+'+n:'−'+Math.abs(n);
+function golfName(d,e){
+  if(e?.skip)return 'Skipped';
+  if(d<=-3)return 'Albatross';if(d===-2)return 'Eagle';if(d===-1)return 'Birdie';if(d===0)return 'Par';if(d===1)return 'Bogey';if(d===2)return 'Double bogey';return 'Ouch';
+}
+const col=p=>COLS[Math.max(0,S.players.indexOf(p))%COLS.length];
+const ini=p=>esc((p.name||'?').trim().charAt(0).toUpperCase()||'?');
+
+function glass(par){
+  const top=30,bot=150,lines=[];
+  for(let i=1;i<=par;i++){const y=bot-(bot-top-6)*i/par;const w=36-(y-top)*0.07;lines.push(`<line x1="${50-w}" x2="${50-w+14}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`)}
+  return `<svg viewBox="0 -34 100 199" role="img" aria-label="Pint glass with a golf flag, marked with ${par} par lines">
+  <ellipse cx="50" cy="159" rx="32" ry="4.5" fill="#000" opacity=".22"/>
+  <path d="M14 22 L86 22 L76 154 Q50 160 24 154 Z" fill="#f2c14e"/>
+  <path d="M50 22 L86 22 L76 154 Q63 158 50 158 Z" fill="#e0a432"/>
+  <path d="M8 26 Q14 6 32 14 Q44 2 58 12 Q74 3 92 24 Q94 34 84 35 L16 35 Q6 34 8 26Z" fill="#fff"/>
+  <circle cx="34" cy="60" r="3" fill="#fff" opacity=".7"/><circle cx="58" cy="92" r="2.5" fill="#fff" opacity=".7"/><circle cx="42" cy="120" r="2" fill="#fff" opacity=".7"/>
+  <path d="M22 44 L28 144" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+  ${lines.join('')}
+  <path d="M14 22 L86 22 L76 154 Q50 160 24 154 Z" fill="none" stroke="#201e1d" stroke-width="3"/>
+  <line x1="66" y1="22" x2="66" y2="-30" stroke="#201e1d" stroke-width="3" stroke-linecap="round"/><path d="M66 -30 L92 -22 L66 -14 Z" fill="#fff" stroke="#201e1d" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 26 Q14 6 32 14 Q44 2 58 12 Q74 3 92 24 Q94 34 84 35 L16 35 Q6 34 8 26Z" fill="#fff" stroke="#201e1d" stroke-width="3"/>
+</svg>`;
+}
+
+function vPlay(){
+  if(!S.holes.length||!S.players.length)return `<div class="wrap"><div class="empty"><h2>Set up your course</h2><p>Add at least one pub and one player under Setup.</p><div class="acts"><button type="button" class="primary" data-tab="setup">Set up course</button></div></div></div>`;
+  if(S.cur>=S.holes.length)S.cur=S.holes.length-1;
+  const h=S.holes[S.cur];
+  const dots=S.holes.map((x,i)=>{const d=S.players.some(p=>played(peek(p.id,x.id)));return `<button type="button" class="${i===S.cur?'on':d?'done':''}" data-go="${i}" aria-label="Hole ${i+1}, ${esc(x.pub)}">${i+1}</button>`}).join('');
+  const pls=S.players.map(p=>{
+    const e=peek(p.id,h.id)||{s:0,p:[],skip:false};
+    const v=hscore(e,h),t=totals(p);
+    const d=v===null?null:v-h.par;
+    const badge=v===null?'<span class="badge">Not yet</span>':`<span class="badge b-${d<0?'under':d>0?'over':'par'}">${golfName(d,e)} · ${v}</span>`;
+    const chips=S.rules.map(r=>{const n=e.p.filter(x=>x===r.id).length;return `<button type="button" class="chip ${n?'on':''}" data-a="rule" data-p="${p.id}" data-r="${r.id}">${esc(r.label)} ${pts(r.pts)}${n>1?' ×'+n:''}</button>`}).join('');
+    return `<div class="pl">
+      <div class="ph"><span class="av" style="background:${col(p)}">${ini(p)}</span><div class="who"><b>${esc(p.name)}</b><span class="tot">${t.n?fp(t.tp)+' after '+t.n+(t.n===1?' hole':' holes'):'Not started'}</span></div>${badge}</div>
+      <div class="ctr">
+        <button type="button" class="big" data-a="dec" data-p="${p.id}" aria-label="One less sip for ${esc(p.name)}">−</button>
+        <output id="o-${p.id}" aria-label="Sips">${e.skip?'—':e.s}</output>
+        <button type="button" class="big plus" data-a="inc" data-p="${p.id}" aria-label="One more sip for ${esc(p.name)}">+</button>
+        <span class="lab">sips</span>
+        <button type="button" class="skip ${e.skip?'on':''}" data-a="skip" data-p="${p.id}" aria-pressed="${e.skip}">Skip</button>
+      </div>
+      <div class="chips">${chips}</div>
+    </div>`}).join('');
+  const last=S.cur===S.holes.length-1;
+  return `<section class="hero"><div class="wrap">
+      <div><div class="n">Hole ${S.cur+1} of ${S.holes.length}</div><h2>${esc(h.pub)}</h2><div class="drink">${esc(h.drink)}</div>
+      <div class="tags"><span class="tag solid">Par ${h.par}</span><span class="tag line">${S.players.length} players</span></div></div>
+      ${glass(h.par)}
+      <div class="hnav"><button type="button" data-a="prev" ${S.cur?'':'disabled'}>← Back</button><button type="button" class="go" data-a="next">${last?'Finish and see results':'Next hole →'}</button></div>
+    </div></section>
+    <div class="wrap">
+    <div class="dots" role="group" aria-label="Jump to hole">${dots}</div>
+    <div class="players">${pls}</div>
+    <p class="note">Count the sips it takes to finish the drink. Skipping a hole scores par +${SKIP}. Tap a rule to add it; Undo takes it back.${S.sample?' The course, players and scores here are sample data.':''}</p>
+    </div>`;
+}
+
+function ranked(){return S.players.map(p=>({p,t:totals(p)})).sort((a,b)=>(b.t.n>0)-(a.t.n>0)||a.t.tp-b.t.tp||a.t.st-b.t.st)}
+
+function vBoard(){
+  if(!S.players.length)return '<div class="wrap"><div class="empty"><h2>No players yet</h2><div class="acts"><button type="button" class="primary" data-tab="setup">Add players</button></div></div></div>';
+  const r=ranked(),max=Math.max(1,...r.map(x=>x.t.st));
+  const lead=r[0]&&r[0].t.n?r[0]:null;
+  const rows=r.map((x,i)=>`<div class="row ${x.t.n&&i<3?'r'+(i+1):''}" style="animation-delay:${i*60}ms"><span class="rk">${i+1}</span><div><div class="nm">${esc(x.p.name)}</div><div class="sub">${x.t.st} sips · ${x.t.n} of ${S.holes.length} holes</div><div class="bar"><i style="width:${x.t.st/max*100}%"></i></div></div><span class="tp ${cls(x.t.tp)}">${x.t.n?fp(x.t.tp):'—'}</span></div>`).join('');
+  const head=`<tr><th>Player</th>${S.holes.map((h,i)=>`<th title="${esc(h.pub)}">${i+1}</th>`).join('')}<th>Total</th></tr><tr><td style="color:var(--ink2)">Par</td>${S.holes.map(h=>`<td style="color:var(--ink2)">${h.par}</td>`).join('')}<td style="color:var(--ink2)">${S.holes.reduce((a,h)=>a+h.par,0)}</td></tr>`;
+  const body=r.map(x=>`<tr><td><b>${esc(x.p.name)}</b></td>${S.holes.map(h=>{const v=hscore(peek(x.p.id,h.id),h);return `<td class="${v===null?'':cls(v-h.par)}">${v===null?'·':v}</td>`}).join('')}<td><b>${x.t.st}</b></td></tr>`).join('');
+  return `<div class="wrap boardwrap"><div class="board">
+      <h2>${lead?esc(lead.p.name)+' leads':'No scores yet'}</h2>
+      <p class="sub0">${lead?fp(lead.t.tp)+' after '+lead.t.n+' of '+S.holes.length+' holes. Lowest score wins.':'Scores show up here as soon as the first sip is counted.'}</p>
+      ${rows}
+    </div>
+    <h3>Scorecard</h3>
+    <div class="scroll"><table>${head}${body}</table></div>
+    <div class="acts"><button type="button" class="primary" data-a="copy">Copy results</button><button type="button" class="ghost" data-a="party">Celebrate</button><button type="button" class="ghost" data-tab="play">Back to hole ${S.cur+1}</button></div></div>`;
+}
+
+function vSetup(){
+  const holes=S.holes.map((h,i)=>`<div class="li h"><span class="k">${i+1}</span>
+    <input id="hp-${h.id}" aria-label="Hole ${i+1} pub" data-k="h" data-id="${h.id}" data-f="pub" value="${esc(h.pub)}" placeholder="Pub name">
+    <input id="hd-${h.id}" class="dr" aria-label="Hole ${i+1} drink" data-k="h" data-id="${h.id}" data-f="drink" value="${esc(h.drink)}" placeholder="Drink">
+    <select id="hr-${h.id}" aria-label="Hole ${i+1} par" data-k="h" data-id="${h.id}" data-f="par">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${n===h.par?'selected':''}>Par ${n}</option>`).join('')}</select>
+    <div class="btns"><button type="button" data-a="hup" data-id="${h.id}" aria-label="Move hole ${i+1} up">↑</button><button type="button" data-a="hdn" data-id="${h.id}" aria-label="Move hole ${i+1} down">↓</button><button type="button" data-a="hdel" data-id="${h.id}" aria-label="Remove hole ${i+1}">✕</button></div></div>`).join('');
+  const pls=S.players.map(p=>`<div class="li p"><span class="av" style="background:${col(p)}">${ini(p)}</span><input id="pn-${p.id}" aria-label="Player name" data-k="p" data-id="${p.id}" data-f="name" value="${esc(p.name)}" placeholder="Name"><div class="btns"><button type="button" data-a="pdel" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join('');
+  const rules=S.rules.map(r=>`<div class="li r"><input id="rl-${r.id}" aria-label="Rule name" data-k="r" data-id="${r.id}" data-f="label" value="${esc(r.label)}" placeholder="Rule"><input id="rp-${r.id}" aria-label="Points for ${esc(r.label)}" type="number" inputmode="numeric" data-k="r" data-id="${r.id}" data-f="pts" value="${r.pts}"><div class="btns"><button type="button" data-a="rdel" data-id="${r.id}" aria-label="Remove rule ${esc(r.label)}">✕</button></div></div>`).join('');
+  return `<div class="wrap setup"><label class="f" for="gn">Game name</label><input id="gn" data-k="g" data-f="name" value="${esc(S.name)}">
+    <h3>Course</h3><div class="list">${holes}</div>
+    <div class="acts"><button type="button" class="primary" data-a="hadd">Add pub</button></div>
+    <h3>Players</h3><div class="list">${pls}</div>
+    <div class="acts"><button type="button" class="primary" data-a="padd">Add player</button></div>
+    <h3>Penalties and bonuses</h3><p class="note" style="margin-top:0">Positive points add strokes, negative points take them off.</p><div class="list">${rules}</div>
+    <div class="acts"><button type="button" class="primary" data-a="radd">Add rule</button></div>
+    <h3>Start again</h3>
+    <div class="acts"><button type="button" class="ghost" data-a="reset">Clear all scores</button><button type="button" class="ghost" data-a="new">New blank game</button></div></div>`;
+}
+
+function render(){
+  $('#gname').textContent=S.name||'';
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-current',String(b.dataset.tab===S.tab));
+  $('#undo').disabled=!hist.length;
+  $('#v').innerHTML=S.tab==='board'?vBoard():S.tab==='setup'?vSetup():vPlay();
+  save();
+}
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+
+function confetti(n=90){
+  if(calm.matches)return;
+  const c=['#ec3013','#f2c14e','#fff','#201e1d','#2f5bea','#d6409f'];
+  for(let i=0;i<n;i++){
+    const d=document.createElement('i');d.className='cf';
+    d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];
+    d.style.animationDuration=1.6+Math.random()*1.6+'s';d.style.animationDelay=Math.random()*.4+'s';
+    if(i%3===0)d.style.borderRadius='50%';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),3800);
+  }
+}
+function fly(el,txt){
+  if(calm.matches||!el)return;
+  const r=el.getBoundingClientRect(),f=document.createElement('span');
+  f.className='fly';f.textContent=txt;f.style.left=r.left+r.width/2-10+'px';f.style.top=r.top-8+'px';
+  document.body.appendChild(f);setTimeout(()=>f.remove(),850);
+}
+
+function ask(title,body,yes,fn){
+  const d=$('#dlg');$('#dlgT').textContent=title;$('#dlgB').textContent=body;$('#dlgYes').textContent=yes;
+  $('#dlgYes').onclick=()=>{d.close();fn()};$('#dlgNo').onclick=()=>d.close();
+  if(d.showModal)d.showModal();else fn();
+}
+
+function results(){
+  const r=ranked();
+  return `${S.name} — Fore Pints results\n`+r.map((x,i)=>`${i+1}. ${x.p.name}  ${x.t.n?fp(x.t.tp):'—'}  (${x.t.st} sips, ${x.t.n} holes)`).join('\n');
+}
+function holeWinner(h){
+  let best=null;
+  for(const p of S.players){const e=peek(p.id,h.id),v=hscore(e,h);if(v!==null&&!e.skip&&(!best||v<best.v))best={p,v}}
+  return best;
+}
+
+function move(arr,id,d){const i=arr.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
+
+function act(a,el){
+  const pid=el.dataset.p,h=S.holes[S.cur];
+  const scoring=['inc','dec','skip','rule'];
+  if(scoring.includes(a)||['hadd','hdel','hup','hdn','padd','pdel','radd','rdel'].includes(a)){snap();S.sample=false}
+  let flyTxt=null;
+  switch(a){
+    case 'inc':{const e=ent(pid,h.id);e.skip=false;e.s=Math.min(e.s+1,99);flyTxt='+1';break}
+    case 'dec':{const e=ent(pid,h.id);if(!e.s){hist.pop();return}e.s--;break}
+    case 'skip':{const e=ent(pid,h.id);e.skip=!e.skip;break}
+    case 'rule':{const e=ent(pid,h.id);e.p.push(el.dataset.r);const r=rule(el.dataset.r);flyTxt=r?pts(r.pts):null;break}
+    case 'prev':S.cur=Math.max(0,S.cur-1);break;
+    case 'next':{
+      const w=holeWinner(h);
+      if(S.cur<S.holes.length-1){S.cur++;if(w)toast(`${w.p.name} took hole ${S.cur} with a ${golfName(w.v-h.par).toLowerCase()}`)}
+      else{S.tab='board';render();scrollTo(0,0);confetti();return}
+      render();scrollTo(0,0);return;
+    }
+    case 'party':confetti();return;
+    case 'hadd':S.holes.push({id:uid(),pub:'',drink:'',par:3});break;
+    case 'hdel':S.holes=S.holes.filter(x=>x.id!==el.dataset.id);break;
+    case 'hup':move(S.holes,el.dataset.id,-1);break;
+    case 'hdn':move(S.holes,el.dataset.id,1);break;
+    case 'padd':S.players.push({id:uid(),name:''});break;
+    case 'pdel':S.players=S.players.filter(x=>x.id!==el.dataset.id);break;
+    case 'radd':S.rules.push({id:uid(),label:'',pts:1});break;
+    case 'rdel':S.rules=S.rules.filter(x=>x.id!==el.dataset.id);break;
+    case 'copy':{const txt=results();(navigator.clipboard?.writeText(txt)??Promise.reject()).then(()=>toast('Results copied. Paste them in the group chat.'),()=>toast('Copy was blocked here'));return}
+    case 'reset':ask('Clear all scores?','The course and players stay. You can undo this.','Clear scores',()=>{snap();S.scores={};S.cur=0;S.sample=false;render()});return;
+    case 'new':ask('Start a new blank game?','This removes the course, players and scores. You can undo this.','New game',()=>{snap();S={name:'Pub golf',holes:[],players:[],rules:S.rules,scores:{},cur:0,tab:'setup',sample:false};render()});return;
+  }
+  const y=scrollY;render();if(scoring.includes(a))scrollTo(0,y);
+  if(pid){const o=document.getElementById('o-'+pid);if(o){o.classList.add('pop');if(flyTxt)fly(o,flyTxt)}}
+  if(a==='hadd'||a==='padd'||a==='radd'){[...document.querySelectorAll('#v input')].filter(i=>!i.value).pop()?.focus()}
+}
+
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-tab],[data-go],[data-a]');if(!t||t.closest('dialog'))return;
+  if(t.dataset.tab){S.tab=t.dataset.tab;render();scrollTo(0,0);return}
+  if(t.dataset.go){S.cur=+t.dataset.go;render();return}
+  act(t.dataset.a,t);
+});
+$('#undo').addEventListener('click',()=>{if(!hist.length)return;const tab=S.tab;S=JSON.parse(hist.pop());S.tab=tab;const y=scrollY;render();scrollTo(0,y);toast('Undone')});
+document.addEventListener('change',ev=>{
+  const el=ev.target,k=el.dataset.k,f=el.dataset.f;if(!k)return;
+  snap();S.sample=false;
+  if(k==='g')S.name=el.value.trim()||'Pub golf';
+  else{
+    const list=k==='h'?S.holes:k==='p'?S.players:S.rules;
+    const it=list.find(x=>x.id===el.dataset.id);if(!it)return;
+    it[f]=(f==='par'||f==='pts')?(parseInt(el.value,10)||0):el.value.trim();
+    if(k==='p'){const av=el.parentElement.querySelector('.av');if(av)av.textContent=(it.name||'?').charAt(0).toUpperCase()}
+  }
+  $('#gname').textContent=S.name;$('#undo').disabled=false;save();
+});
+
+function start(data){
+  const d=data?.state||load();
+  S=d&&Array.isArray(d.holes)?d:sample();
+  S.tab=S.tab||'play';
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>({state:S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
