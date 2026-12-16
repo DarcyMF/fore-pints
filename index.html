@@ -5,266 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173a2e">
 <title>Fore Pints</title>
-<meta name="claude:search" content="Home page for Fore Pints, a pub golf scorecard web app. Explains how pub golf works, the scoring rules, the leaderboard, pricing where the host pays once, and common questions, with a button to start a game. Traditional pub look in bottle green, gold leaf and cream with pub-sign serif lettering, a chalkboard leaderboard and a phone showing the app. Also known as a pub crawl golf app landing page.">
+<meta name="claude:search" content="Home page for Fore Pints, a free pub golf scorecard that runs in the browser. A short, casual page explaining how pub golf works and the house rules, with a button to start a game. Bottle green, gold and cream pub look with serif headings and space for photos from a real pub golf night.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E %3Crect width='120' height='120' rx='22' fill='%23173a2e'/%3E %3Crect x='8' y='8' width='104' height='104' rx='16' fill='none' stroke='%23c9a24b' stroke-width='3'/%3E %3Cpath d='M38 56 H82 L77 96 H43 Z' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linejoin='round'/%3E %3Cpath d='M58 88 V24' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M61 22 L86 32 L61 42 Z' fill='%23c9a24b'/%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--red:#173a2e;--redt:#173a2e;--ox:#8a2432;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#e3d9c2;--board:#1e2523;--row:#283130;--gold:#c9a24b;--silver:#c9ced6;--bronze:#c8895a;--hd:"DM Serif Display",Georgia,"Times New Roman",serif}
+:root{color-scheme:light;--green:#173a2e;--gold:#c9a24b;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#d9cdb1;--hd:"DM Serif Display",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--ground);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--hd);font-weight:400;letter-spacing:0;line-height:1.02;margin:0}
+body{background:var(--ground);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--hd);font-weight:400;line-height:1.05;margin:0}
 p{margin:0}
 a{color:inherit}
-.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.band{padding-block:clamp(56px,9vw,112px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:17px}
-.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn.w{background:var(--paper);color:var(--redt)}
-.btn.o{border:2px solid currentColor}
-.mark{width:36px;height:36px;flex:none;display:block}
-.word{font-family:var(--hd);font-weight:400;text-transform:uppercase;font-size:24px;letter-spacing:0;line-height:1}
-
-.nav{position:sticky;top:0;z-index:10;background:var(--red);color:var(--cream);padding-top:env(safe-area-inset-top,0px)}
-.nav .in{display:flex;align-items:center;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.nav .links{display:flex;gap:22px}
-.nav .links a{text-decoration:none;font-weight:600}
-.nav .links a:hover{text-decoration:underline}
-.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media(max-width:820px){.nav .links{display:none}}
-
-.hero{background:var(--red);color:var(--cream);padding-block:clamp(28px,5vw,64px) 0;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:end}
-.hero h1{font-size:clamp(44px,7.4vw,88px);}
-.hero .lede{font-size:clamp(18px,2vw,21px);margin-top:20px;max-width:30em}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 clamp(32px,5vw,64px);padding:0;list-style:none;font-weight:700;font-size:15px}
-.facts li{padding:8px 12px}
-.facts li:first-child{background:var(--ink)}
-.facts li:last-child{border:2px solid var(--gold)}
-@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-
-.phone{justify-self:center;width:min(330px,100%);background:#111;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px rgb(0 0 0/.25)}
-.scr{background:var(--ground);border-radius:34px 34px 0 0;overflow:hidden;color:var(--ink);font-size:14px}
-.scr .bar{background:var(--red);color:var(--cream);padding:18px 18px 16px}
-.scr .bar small{display:block;font-weight:600;font-size:13px}
-.scr .bar b{font-family:var(--hd);font-size:30px;letter-spacing:0;display:block;line-height:1.05;margin:4px 0 2px}
-.scr .bar span{font-weight:600}
-.prog{display:flex;gap:4px;margin-top:12px}
-.prog i{flex:1;height:5px;border-radius:3px;background:rgb(255 255 255/.35)}
-.prog i.d{background:var(--paper)}
-.scr ul{list-style:none;margin:0;padding:10px}
-.scr li{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.scr li .n{flex:1;font-weight:700;font-size:15px}
-.scr li .n small{display:block;color:var(--ink2);font-weight:500;font-size:13px}
-.scr li .c{display:flex;align-items:center;gap:8px}
-.scr li .c i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:400;background:var(--ground)}
-.scr li .c i.p{background:var(--red);color:var(--cream)}
-.scr li .c b{font-family:var(--hd);font-size:22px;min-width:1.2ch;text-align:center}
-.scr .nx{margin:0 10px;background:var(--ink);color:var(--cream);text-align:center;font-weight:700;padding:13px;border-radius:12px 12px 0 0}
-
-.how{background:var(--paper)}
-.head{max-width:720px;margin-bottom:clamp(32px,5vw,56px)}
-.head h2{font-size:clamp(38px,5.6vw,64px)}
-.head p{margin-top:16px;color:var(--ink2);font-size:19px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink)}
-.steps div{padding:28px 24px 32px;border-left:2px solid var(--ink)}
-.steps div:first-child{border-left:0}
-.steps h3{font-size:28px;margin-bottom:10px}
-.steps h3 em{font-style:normal;color:var(--red)}
-.steps p{color:var(--ink2)}
-@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-left:0;border-top:2px solid var(--ink)}.steps div:first-child{border-top:0}}
-
-.boards{background:var(--board);color:var(--cream)}
-.boards .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.boards .head{margin-bottom:0}
-.boards .head p{color:#b4afaf}
-.lb{display:grid;gap:8px}
-.lr{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--row);border-radius:14px;padding:14px 16px}
-.lr .rk{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--hd);font-weight:400;font-size:19px;background:#2d2929}
-.lr:nth-child(1) .rk{background:var(--gold);color:var(--ink)}.lr:nth-child(2) .rk{background:var(--silver);color:var(--ink)}.lr:nth-child(3) .rk{background:var(--bronze);color:var(--ink)}
-.lr b{font-family:var(--hd);font-size:20px;letter-spacing:0}
-.lr small{display:block;color:#a09b9b;font-size:14px}
-.lr .s{font-family:var(--hd);font-weight:400;font-size:30px;letter-spacing:0}
-.lr .s.u{color:var(--gold)}.lr .s.o{color:#e8907f}
-.lbnote{color:#a09b9b;font-size:14px;margin-top:10px}
-@media(max-width:820px){.boards .in{grid-template-columns:minmax(0,1fr)}}
-
-.rules .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.rule{background:var(--paper);border:2px solid var(--ink);padding:26px 24px}
-.rule h3{font-size:26px;margin-bottom:8px}
-.rule p{color:var(--ink2)}
-.rule .eg{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.rule .eg span{font-weight:700;font-size:14px;padding:6px 10px;background:var(--ground)}
-@media(max-width:700px){.rules .grid{grid-template-columns:minmax(0,1fr)}}
-
-.price{background:var(--paper)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px}
-.plan{border:2px solid var(--ink);padding:28px 24px;display:flex;flex-direction:column}
-.plan.hot{background:var(--red);border-color:var(--red);color:var(--cream)}
-.plan h3{font-size:24px}
-.plan .amt{font-family:var(--hd);font-weight:400;font-size:56px;letter-spacing:0;margin:10px 0 2px}
-.plan .per{font-weight:600}
-.plan ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.plan li{padding-left:22px;position:relative}
-.plan li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.plan .soon{margin-top:18px;font-weight:700;font-size:14px;align-self:flex-start;padding:6px 10px;background:var(--ink);color:var(--cream)}
-@media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}}
-
-.faq .list{max-width:820px;border-top:2px solid var(--ink)}
-details{border-bottom:2px solid var(--ink)}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-family:var(--hd);font-weight:400;font-size:clamp(20px,2.4vw,24px);letter-spacing:0;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:30px;font-weight:600;color:var(--red)}
-details[open] summary::after{content:"−"}
-details p{padding:0 0 22px;color:var(--ink2);max-width:62ch}
-
-.get{background:var(--red);color:var(--cream);text-align:center}
-.get h2{font-size:clamp(44px,7vw,84px);}
-.get p{font-size:20px;margin:16px auto 28px;max-width:30em}
-
-footer{padding-block:36px 48px;font-size:15px;color:var(--ink2)}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
-footer .brand{color:var(--ink);margin-right:auto}
-footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer .care{flex-basis:100%;border-top:1px solid #d7d3d3;padding-top:16px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-h1,h2,h3{letter-spacing:-.005em}
-.word{letter-spacing:.07em;color:var(--gold);font-size:21px}
-.nav{border-bottom:1px solid rgb(201 162 75/.45)}
-.hero .lede{color:#e9dfc6}
-.facts li:first-child{background:var(--gold);color:var(--ink)}
-.facts li:last-child{border-color:var(--gold)}
-.btn.w{background:var(--gold);color:var(--ink)}
-.btn.o{border-color:var(--gold);color:var(--cream)}
-.steps h3 em,summary::after{color:var(--ox)}
-.lr .s.o{color:#e8907f}
-.plan.hot .soon{background:var(--gold);color:var(--ink)}
-.boards h2{color:var(--cream)}
-.phone{background:#0f1311}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--ink)}
+.mark{width:34px;height:34px;display:block;flex:none}
+header{background:var(--green);color:var(--cream);padding-top:env(safe-area-inset-top,0px)}
+header .in{display:flex;align-items:center;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:var(--hd);font-size:21px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+header .btn{min-height:42px;padding:0 16px;font-size:15px}
+.top{background:var(--green);color:var(--cream);padding:clamp(40px,8vw,88px) 0 clamp(48px,8vw,96px)}
+.top h1{font-size:clamp(42px,8vw,72px)}
+.top p{margin-top:20px;max-width:34em;color:#e9dfc6}
+.top .btn{margin-top:28px}
+.photo{margin:0;margin-top:clamp(-56px,-6vw,-32px)}
+.photo .ph{aspect-ratio:4/3;border:2px dashed var(--line);background:var(--paper);border-radius:6px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:16px}
+.photo figcaption{color:var(--ink2);font-size:15px;margin-top:8px}
+section{padding-block:clamp(44px,7vw,72px) 0}
+h2{font-size:clamp(30px,5vw,40px);margin-bottom:14px}
+section p+p{margin-top:14px}
+.rules{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rules li{display:flex;gap:16px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.rules b{font-family:var(--hd);font-weight:400;font-size:20px;white-space:nowrap}
+.course{margin-top:18px;border:1px solid var(--line);background:var(--paper);border-radius:6px;overflow:hidden}
+.course div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.course div:last-child{border-bottom:0}
+.course span:first-child{font-family:var(--hd);color:var(--ink);font-size:20px}
+.go{padding-block:clamp(44px,7vw,72px)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--ink2)}
 </style>
 </head>
 <body>
-<header class="nav">
-  <div class="in">
-    <a class="brand" href="#top" aria-label="Fore Pints, back to top">
-      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg>
-      <span class="word">Fore Pints</span>
-    </a>
-    <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-    <a class="btn w" href="play.html">Start a game</a>
-  </div>
-</header>
+<header><div class="in">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg><span>Fore Pints</span></a>
+  <a class="btn" href="play.html">Start a game</a>
+</div></header>
 
 <main id="top">
-<section class="hero">
-  <div class="in">
-    <div>
-      <h1>Pub golf, minus the soggy scorecard.</h1>
-      <p class="lede">Pick the pubs, set a par for each drink, and let one phone keep score for the whole group. Fewest sips at the last pub wins.</p>
-      <div class="cta"><a class="btn w" href="play.html">Start a game</a><a class="btn o" href="#how">How it works</a></div>
-      <ul class="facts"><li>Any size group</li><li>One person pays. Everyone else plays free.</li></ul>
-    </div>
-    <div class="phone" role="img" aria-label="Fore Pints on a phone: hole 5 at the Red Lion, par 4, with four players counting sips">
-      <div class="scr">
-        <div class="bar"><small>Hole 5 of 9</small><b>Red Lion</b><span>Pint of stout · Par 4</span><div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i></div></div>
-        <ul>
-          <li><span class="n">Priya<small>3 under</small></span><span class="c"><i>−</i><b>3</b><i class="p">+</i></span></li>
-          <li><span class="n">Tom<small>2 under</small></span><span class="c"><i>−</i><b>4</b><i class="p">+</i></span></li>
-          <li><span class="n">Sam<small>1 under</small></span><span class="c"><i>−</i><b>2</b><i class="p">+</i></span></li>
-          <li><span class="n">Jordan<small>3 over</small></span><span class="c"><i>−</i><b>5</b><i class="p">+</i></span></li>
-        </ul>
-        <div class="nx">Next hole</div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="top"><div class="in">
+  <h1>A scorecard for pub golf.</h1>
+  <p>Pick your pubs, give each drink a par, and count everyone's sips on one phone. Lowest score at the last pub wins. Nothing to download, and no paper scorecard going soggy on the bar.</p>
+  <a class="btn" href="play.html">Start a game</a>
+</div></div>
 
-<section class="how band" id="how">
-  <div class="in">
-    <div class="head"><h2>Three steps, then tee off.</h2><p>Set it up at the first pub. It's done before the first round is poured.</p></div>
-    <div class="steps">
-      <div><h3><em>Plan.</em> Pick the course.</h3><p>Add your pubs in order and give each one a drink and a par. Play nine holes, or as many as the night can handle.</p></div>
-      <div><h3><em>Play.</em> Count the sips.</h3><p>At each pub, tap once for every sip it takes to finish the drink. Add penalties as they happen.</p></div>
-      <div><h3><em>Win.</em> Lowest score takes it.</h3><p>The leaderboard updates live. At the last pub, copy the results straight into the group chat.</p></div>
-    </div>
-  </div>
-</section>
+<div class="in">
+  <figure class="photo">
+    <div class="ph">Photo from a real pub golf night goes here.<br>Landscape works best.</div>
+    <figcaption>Caption goes here: who, which pub, which hole.</figcaption>
+  </figure>
 
-<section class="boards band">
-  <div class="in">
-    <div class="head"><h2>The table never lies.</h2><p>Everyone's score against par, ranked after every hole, so you always know who's buying the next round.</p></div>
-    <div>
-      <div class="lb">
-        <div class="lr"><span class="rk">1</span><span><b>Priya</b><small>17 sips · 6 holes</small></span><span class="s u">−3</span></div>
-        <div class="lr"><span class="rk">2</span><span><b>Tom</b><small>18 sips · 6 holes</small></span><span class="s u">−2</span></div>
-        <div class="lr"><span class="rk">3</span><span><b>Sam</b><small>19 sips · 6 holes</small></span><span class="s u">−1</span></div>
-        <div class="lr"><span class="rk">4</span><span><b>Jordan</b><small>23 sips · 6 holes</small></span><span class="s o">+3</span></div>
-      </div>
-      <p class="lbnote">Sample game.</p>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>How it works</h2>
+    <p>Before the first pub, put in the course: each pub, the drink you're having there, and the par, which is how many sips it should take. Add everyone's names.</p>
+    <p>At each pub, tap + for every sip it takes to finish the drink. The phone keeps a running table, so you always know who's leading and who's shouting the next round.</p>
+  </section>
 
-<section class="rules band" id="rules">
-  <div class="in">
-    <div class="head"><h2>The rules, on four cards.</h2><p>The classics come built in. Change any of them before you tee off.</p></div>
-    <div class="grid">
-      <div class="rule"><h3>Every drink has a par.</h3><p>Par is how many sips it should take. A pint might be par 3, a shot par 1.</p><div class="eg"><span>Pint · par 3</span><span>Wine · par 2</span><span>Shot · par 1</span></div></div>
-      <div class="rule"><h3>Fewest sips wins.</h3><p>Finish under par and your score drops. Take your time and it climbs. Lowest total at the end wins.</p></div>
-      <div class="rule"><h3>Penalties add strokes.</h3><p>Spill your drink, break the seal or get caught on your phone and it costs you.</p><div class="eg"><span>Spilt drink +1</span><span>Toilet break +2</span></div></div>
-      <div class="rule"><h3>Skipping is allowed.</h3><p>Sit a hole out and score par plus three. Nobody has to finish anything.</p></div>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>House rules</h2>
+    <p>These are the defaults. Change them, add your own or delete the lot in setup.</p>
+    <ul class="rules">
+      <li><span>Spill your drink</span><b>+1</b></li>
+      <li><span>Toilet break before the hole's done</span><b>+2</b></li>
+      <li><span>Skip a hole</span><b>par +3</b></li>
+      <li><span>Soft drinks</span><b>same par</b></li>
+    </ul>
+  </section>
 
-<section class="price band" id="pricing">
-  <div class="in">
-    <div class="head"><h2>The host pays once.</h2><p>No subscriptions and no accounts. Friends never pay to play.</p></div>
-    <div class="plans">
-      <div class="plan"><h3>Free</h3><div class="amt">$0</div><div class="per">Always</div>
-        <ul><li>Any course, any number of players</li><li>Penalties and skips</li><li>Live leaderboard</li><li>Copy results to the group chat</li></ul></div>
-      <div class="plan hot"><h3>Host pass</h3><div class="amt">$5</div><div class="per">One payment, one big night</div>
-        <ul><li>Everyone scores on their own phone</li><li>Teams and custom rules</li><li>Leaderboard on the pub TV</li><li>Shareable results card</li></ul>
-        <span class="soon">Coming soon</span></div>
+  <section>
+    <h2>Our usual course</h2>
+    <p>Fill this in with the pubs you actually do.</p>
+    <div class="course">
+      <div><span>1</span><span>First pub</span><span>drink · par</span></div>
+      <div><span>2</span><span>Second pub</span><span>drink · par</span></div>
+      <div><span>3</span><span>Third pub</span><span>drink · par</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="faq band" id="faq">
-  <div class="in">
-    <div class="head"><h2>Before you tee off.</h2></div>
-    <div class="list">
-      <details><summary>Does it have to be alcohol?</summary><p>No. Any drink counts, and soft drinks keep the same par. Water between holes is a good idea either way.</p></details>
-      <details><summary>Does everyone need to download something?</summary><p>No. Fore Pints runs in the browser. For now one phone keeps score for the whole group and gets passed around.</p></details>
-      <details><summary>What if we lose signal in the pub?</summary><p>Once the page has loaded, the scorecard is saved on the phone running the game, so a patchy connection won't lose your scores.</p></details>
-      <details><summary>Can we change the rules?</summary><p>Yes. Add, rename or remove penalties and bonuses, and change the par for any hole, even mid-game.</p></details>
-      <details><summary>How many holes should we play?</summary><p>Nine is the classic, but any number works. With a big group, pick fewer pubs with shorter walks between them.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="get band">
-  <div class="in">
-    <h2>Grab your mates. Pick the pubs.</h2>
-    <p>Free to play. Setup takes about two minutes.</p>
-    <a class="btn w" href="play.html">Start a game</a>
-  </div>
-</section>
+  <div class="go"><a class="btn" href="play.html">Start a game</a></div>
+</div>
 </main>
 
-<footer>
-  <div class="in">
-    <a class="brand" href="#top">
-      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg>
-      <span class="word">Fore Pints</span>
-    </a>
-    <nav aria-label="Footer"><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="play.html">Start a game</a></nav>
-    <p class="care">For players of legal drinking age. Know your limits, drink water between holes, and get home safe.</p>
-  </div>
-</footer>
+<footer><div class="in">Fore Pints is free. Play at your own pace, drink water between holes and sort a safe way home.</div></footer>
 </body>
 </html>
