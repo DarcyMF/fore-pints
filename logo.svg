@@ -1,13 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fore Pints logo: a pint glass with a golf flag in the foam">
-  <rect width="120" height="120" rx="28" fill="#ec3013"/>
-  <ellipse cx="60" cy="106" rx="24" ry="4" fill="#000" opacity=".2"/>
-  <path d="M33 48 L87 48 L80 102 Q60 108 40 102 Z" fill="#f2c14e"/>
-  <path d="M60 48 L87 48 L80 102 Q70 105 60 105 Z" fill="#e0a432"/>
-  <path d="M41 62 L45 96" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-  <path d="M33 48 L87 48 L80 102 Q60 108 40 102 Z" fill="none" stroke="#201e1d" stroke-width="4" stroke-linejoin="round"/>
-  <line x1="72" y1="44" x2="72" y2="12" stroke="#201e1d" stroke-width="4" stroke-linecap="round"/>
-  <path d="M72 12 L98 20 L72 28 Z" fill="#fff" stroke="#201e1d" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M28 50 Q28 36 42 39 Q50 28 62 35 Q76 28 90 42 Q94 52 86 55 L34 55 Q26 55 28 50Z" fill="#fff" stroke="#201e1d" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="46" cy="76" r="2.5" fill="#fff" opacity=".8"/>
-  <circle cx="66" cy="88" r="2" fill="#fff" opacity=".8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fore Pints logo: a golf flag standing in a pint glass">
+  <rect width="120" height="120" rx="26" fill="#ec3013"/>
+  <path d="M34 54 H86 L80 102 H40 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M58 92 V18" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M62 16 L92 28 L62 40 Z" fill="#fff"/>
 </svg>
