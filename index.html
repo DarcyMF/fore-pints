@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173a2e">
+<meta name="theme-color" content="#0f1b2e">
 <title>Fore Pints</title>
-<meta name="claude:search" content="Home page for Fore Pints, a free pub golf scorecard that runs in the browser. A short, casual page explaining how pub golf works and the house rules, with a button to start a game. Bottle green, gold and cream pub look with serif headings and space for photos from a real pub golf night.">
+<meta name="claude:search" content="Home page for Fore Pints, a free pub golf scorecard that runs in the browser. Opens on an illustrated night scene of an Australian corner pub with a chalkboard leaderboard above it and friends celebrating outside, then explains how it works and the house rules. Night navy, gold and cream pub look with serif headings and chalk handwriting.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E %3Crect width='120' height='120' rx='22' fill='%23173a2e'/%3E %3Crect x='8' y='8' width='104' height='104' rx='16' fill='none' stroke='%23c9a24b' stroke-width='3'/%3E %3Cpath d='M38 56 H82 L77 96 H43 Z' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linejoin='round'/%3E %3Cpath d='M58 88 V24' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M61 22 L86 32 L61 42 Z' fill='%23c9a24b'/%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--green:#173a2e;--gold:#c9a24b;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#d9cdb1;--hd:"DM Serif Display",Georgia,"Times New Roman",serif}
+:root{color-scheme:light;--night:#0f1b2e;--green:#173a2e;--gold:#c9a24b;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#d9cdb1;--hd:"DM Serif Display",Georgia,"Times New Roman",serif;--chalk:"Caveat","Bradley Hand","Comic Sans MS",cursive}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--ground);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -21,17 +21,27 @@ a{color:inherit}
 .in{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--ink)}
 .mark{width:34px;height:34px;display:block;flex:none}
-header{background:var(--green);color:var(--cream);padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--night);color:var(--cream);padding-top:env(safe-area-inset-top,0px)}
 header .in{display:flex;align-items:center;gap:10px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:var(--hd);font-size:21px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
 header .btn{min-height:42px;padding:0 16px;font-size:15px}
-.top{background:var(--green);color:var(--cream);padding:clamp(40px,8vw,88px) 0 clamp(48px,8vw,96px)}
-.top h1{font-size:clamp(42px,8vw,72px)}
-.top p{margin-top:20px;max-width:34em;color:#e9dfc6}
-.top .btn{margin-top:28px}
-.photo{margin:0;margin-top:clamp(-56px,-6vw,-32px)}
-.photo .ph{aspect-ratio:4/3;border:2px dashed var(--line);background:var(--paper);border-radius:6px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2);font-size:16px}
-.photo figcaption{color:var(--ink2);font-size:15px;margin-top:8px}
+.night{background:var(--night);color:var(--cream);padding-top:clamp(28px,6vw,64px)}
+.night h1{font-size:clamp(42px,8vw,72px)}
+.night p{margin-top:18px;max-width:34em;color:#d9d3c4}
+.night .btn{margin-top:26px}
+.scene{position:relative;max-width:760px;margin:clamp(8px,3vw,24px) auto 0;container-type:inline-size}
+.scene svg{display:block;width:100%;height:auto}
+@media(min-width:780px){.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+.board{position:absolute;left:18.5%;top:15.8%;width:63%;height:30.4%;padding:2.2cqw 3.4cqw;font-family:var(--chalk);color:#f1efe6;display:flex;flex-direction:column}
+.bt{display:flex;justify-content:space-between;align-items:baseline;font-size:4.4cqw;line-height:1;border-bottom:.3cqw solid rgb(241 239 230/.45);padding-bottom:1.2cqw;color:#e9dcae}
+.bt span:last-child{font-size:3.4cqw;color:#cfc9b6}
+.board ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.board li{display:grid;grid-template-columns:5.2cqw minmax(0,1fr) auto;gap:2cqw;align-items:center;font-size:4.6cqw;line-height:1}
+.board i{font-style:normal;width:4.8cqw;height:4.8cqw;border-radius:50%;display:grid;place-items:center;font-size:3.2cqw;font-family:-apple-system,system-ui,sans-serif;font-weight:700;background:#3a403d;color:#f1efe6}
+.board li:nth-child(1) i{background:#c9a24b;color:#1c1a16}.board li:nth-child(2) i{background:#c9ced6;color:#1c1a16}.board li:nth-child(3) i{background:#c8895a;color:#1c1a16}
+.board b{font-weight:700;font-size:5cqw}
+.board li:nth-child(-n+2) b{color:#f0d27a}
+.cap{font-size:14px;color:#9d97a8;text-align:center;padding:10px 0 18px;margin:0}
 section{padding-block:clamp(44px,7vw,72px) 0}
 h2{font-size:clamp(30px,5vw,40px);margin-bottom:14px}
 section p+p{margin-top:14px}
@@ -53,18 +63,66 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;c
 </div></header>
 
 <main id="top">
-<div class="top"><div class="in">
-  <h1>A scorecard for pub golf.</h1>
-  <p>Pick your pubs, give each drink a par, and count everyone's sips on one phone. Lowest score at the last pub wins. Nothing to download, and no paper scorecard going soggy on the bar.</p>
-  <a class="btn" href="play.html">Start a game</a>
+<div class="night">
+  <div class="in">
+    <h1>A scorecard for pub golf.</h1>
+    <p>Pick your pubs, give each drink a par, and count everyone's sips on one phone. Lowest score at the last pub wins. Nothing to download, and no paper scorecard going soggy on the bar.</p>
+    <a class="btn" href="play.html">Start a game</a>
+  </div>
+  <div class="scene"><svg viewBox="0 0 800 1000" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b2e"/><stop offset=".5" stop-color="#28284f"/><stop offset=".74" stop-color="#5c4675"/><stop offset=".86" stop-color="#b8727f"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f0a145"/></linearGradient>
+<linearGradient id="beer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3c25a"/><stop offset="1" stop-color="#d98d2b"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<pattern id="lace" width="18" height="34" patternUnits="userSpaceOnUse"><rect width="18" height="34" fill="none"/><circle cx="9" cy="17" r="6" fill="none" stroke="#231e38" stroke-width="2.5"/><line x1="0" y1="0" x2="0" y2="34" stroke="#231e38" stroke-width="2.5"/><path d="M0 0 Q9 10 18 0" fill="none" stroke="#231e38" stroke-width="2"/></pattern>
+</defs>
+<rect width="800" height="1000" fill="url(#sky)"/>
+<g fill="#fff" opacity=".75"><circle cx="341" cy="164" r="2"/><circle cx="676" cy="59" r="1"/><circle cx="558" cy="106" r="1.6"/><circle cx="606" cy="69" r="1.2"/><circle cx="48" cy="98" r="2"/><circle cx="438" cy="81" r="1.2"/><circle cx="102" cy="444" r="1"/><circle cx="589" cy="136" r="1.2"/><circle cx="655" cy="73" r="2"/><circle cx="60" cy="236" r="1"/><circle cx="580" cy="146" r="1.6"/><circle cx="439" cy="157" r="1"/><circle cx="594" cy="325" r="1.2"/><circle cx="115" cy="202" r="1.6"/><circle cx="109" cy="74" r="1"/><circle cx="643" cy="220" r="2"/><circle cx="706" cy="554" r="2"/><circle cx="331" cy="486" r="2"/><circle cx="380" cy="316" r="1.2"/><circle cx="194" cy="259" r="1"/><circle cx="598" cy="317" r="2"/><circle cx="361" cy="469" r="1.6"/><circle cx="633" cy="84" r="1"/><circle cx="534" cy="438" r="1.2"/><circle cx="785" cy="360" r="1.2"/><circle cx="510" cy="441" r="1"/><circle cx="694" cy="89" r="1.6"/><circle cx="358" cy="368" r="2"/><circle cx="603" cy="477" r="1"/><circle cx="105" cy="286" r="2"/><circle cx="723" cy="76" r="1"/><circle cx="758" cy="327" r="2"/><circle cx="301" cy="405" r="1.6"/><circle cx="33" cy="482" r="1.6"/><circle cx="182" cy="129" r="2"/><circle cx="70" cy="233" r="1.6"/><circle cx="142" cy="263" r="2"/><circle cx="410" cy="518" r="1"/><circle cx="180" cy="469" r="2"/><circle cx="572" cy="294" r="1.2"/></g>
+<path d="M0 760 V712 H48 V690 H96 V718 H150 V700 H190 V760 Z M620 760 V704 H664 V684 H712 V710 H760 V694 H800 V760 Z" fill="#3a3060"/>
+<g stroke="#2a2347" fill="#2a2347" stroke-linecap="round"><path d="M708 760 Q704 680 722 600" fill="none" stroke-width="9"/><path d="M722 600 q-40 -6 -64 22 q34 -10 64 -22z M722 600 q38 -14 66 10 q-36 -4 -66 -10z M722 600 q-18 -30 -50 -36 q30 12 50 36z M722 600 q14 -34 46 -40 q-28 16 -46 40z" stroke-width="2"/></g>
+<g fill="#1d1a2e"><rect x="292" y="476" width="16" height="130"/><rect x="492" y="476" width="16" height="130"/></g>
+<g><line x1="235" y1="140" x2="235" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="215" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
+<line x1="400" y1="140" x2="400" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="380" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
+<line x1="565" y1="140" x2="565" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="545" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
+<path d="M215 113 L255 113 L300 300 L170 300Z M380 113 L420 113 L465 300 L335 300Z M545 113 L585 113 L630 300 L500 300Z" fill="#fff3cf" opacity=".06"/></g>
+<rect x="128" y="138" width="544" height="344" rx="8" fill="#173a2e" stroke="#c9a24b" stroke-width="4"/>
+<rect x="148" y="158" width="504" height="304" rx="3" fill="#1f2624"/>
+<circle cx="70" cy="578" r="110" fill="url(#glow)"/>
+<path d="M28 1000 V575 Q28 556 50 556 H66" fill="none" stroke="#17142a" stroke-width="7"/><ellipse cx="70" cy="560" rx="17" ry="7" fill="#fff0c4"/>
+<rect x="70" y="590" width="660" height="34" fill="#2a2440"/><rect x="58" y="620" width="684" height="8" fill="#1b1730"/>
+<rect x="80" y="628" width="640" height="136" fill="#4a4166"/>
+<g fill="url(#win)" stroke="#2a2440" stroke-width="4"><rect x="112" y="648" width="64" height="96"/><rect x="232" y="648" width="64" height="96"/><rect x="368" y="648" width="64" height="96"/><rect x="488" y="648" width="64" height="96"/><rect x="608" y="648" width="64" height="96"/></g>
+<g stroke="#2a2440" stroke-width="3"><line x1="144" y1="648" x2="144" y2="744"/><line x1="112" y1="690" x2="176" y2="690"/><line x1="264" y1="648" x2="264" y2="744"/><line x1="232" y1="690" x2="296" y2="690"/><line x1="400" y1="648" x2="400" y2="744"/><line x1="368" y1="690" x2="432" y2="690"/><line x1="520" y1="648" x2="520" y2="744"/><line x1="488" y1="690" x2="552" y2="690"/><line x1="640" y1="648" x2="640" y2="744"/><line x1="608" y1="690" x2="672" y2="690"/></g>
+<rect x="58" y="628" width="684" height="16" fill="url(#lace)"/>
+<rect x="58" y="724" width="684" height="4" fill="#231e38"/><rect x="58" y="728" width="684" height="34" fill="url(#lace)"/>
+<rect x="56" y="762" width="688" height="10" fill="#231e38"/>
+<rect x="80" y="772" width="640" height="180" fill="#3b3456"/>
+<g fill="url(#win)" stroke="#231e38" stroke-width="4"><rect x="104" y="792" width="104" height="160"/><rect x="252" y="800" width="72" height="152"/><rect x="368" y="792" width="104" height="160"/><rect x="512" y="800" width="72" height="152"/><rect x="616" y="792" width="88" height="160"/></g>
+<g stroke="#c98637" stroke-width="5" opacity=".55"><line x1="104" y1="900" x2="208" y2="900"/><line x1="368" y1="900" x2="472" y2="900"/><line x1="616" y1="900" x2="704" y2="900"/></g>
+<g fill="#231e38"><rect x="64" y="628" width="7" height="324"/><rect x="232" y="628" width="7" height="324"/><rect x="396" y="628" width="7" height="324"/><rect x="560" y="628" width="7" height="324"/><rect x="729" y="628" width="7" height="324"/></g>
+<path d="M736 790 H782" stroke="#231e38" stroke-width="5"/><line x1="752" y1="790" x2="752" y2="802" stroke="#231e38" stroke-width="2"/><line x1="776" y1="790" x2="776" y2="802" stroke="#231e38" stroke-width="2"/>
+<rect x="740" y="802" width="48" height="58" rx="3" fill="#173a2e" stroke="#c9a24b" stroke-width="2.5"/><path d="M752 826 H776 L773 850 H755 Z" fill="none" stroke="#c9a24b" stroke-width="3"/><line x1="763" y1="846" x2="763" y2="812" stroke="#c9a24b" stroke-width="3"/><path d="M765 811 L777 816 L765 821Z" fill="#c9a24b"/>
+<rect x="0" y="952" width="800" height="48" fill="#211d33"/><rect x="0" y="952" width="800" height="4" fill="#2e2946"/>
+<g fill="#ffcf7a" opacity=".16"><ellipse cx="156" cy="962" rx="80" ry="12"/><ellipse cx="420" cy="962" rx="80" ry="12"/><ellipse cx="660" cy="962" rx="64" ry="12"/></g>
+<g fill="#16132a" stroke="#ffcf7a" stroke-opacity=".28" stroke-width="1.5"><g transform="translate(205 988) scale(0.96)"><circle cx="-12" cy="-166" r="9"/><path d="M-18 -160 q-14 18 -6 40" stroke="#16132a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="14" y2="-96" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="-14" y2="-96" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(292 988) scale(1.02)"><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-28" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="38" y2="-205" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><path d="M28 -248 h24 l-3 40 h-18 Z" fill="url(#beer)"/><path d="M27 -250 h26 v8 h-26 Z" fill="#f5eedb"/></g><g transform="translate(382 988) scale(1.06)"><path d="M-17 -158 q17 -26 34 0 q-6 -8 -17 -8 q-11 0 -17 8z"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-26" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="40" y2="-100" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="42" y1="-40" x2="42" y2="-236" stroke="#e9e2cf" stroke-width="3.5" stroke-linecap="round"/><path d="M44 -236 L76 -224 L44 -212 Z" fill="#c9a24b"/></g><g transform="translate(470 988) scale(0.98)"><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-26" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="62" y2="-128" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(548 988) scale(1.0)"><path d="M-19 -160 q19 -22 38 0 h10 v5 h-48z"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-30" y2="-74" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="28" y2="-72" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g></g>
+<g><rect x="632" y="946" width="150" height="10" rx="3" fill="#2d2540"/><rect x="644" y="956" width="8" height="34" fill="#2d2540"/><rect x="762" y="956" width="8" height="34" fill="#2d2540"/>
+<path d="M690 908 h28 l-4 38 h-20 Z" fill="url(#beer)"/><path d="M689 904 h30 v8 h-30 Z" fill="#f5eedb"/><line x1="708" y1="912" x2="708" y2="868" stroke="#e9e2cf" stroke-width="2.5"/><path d="M709 866 L727 873 L709 880Z" fill="#c9a24b"/></g>
+</svg>
+<div class="board" role="img" aria-label="Chalkboard leaderboard for a sample game: Macca leads on 3 under after hole 6 of 9">
+  <div class="bt"><span>Tonight's table</span><span>hole 6 of 9</span></div>
+  <ol>
+    <li><i>1</i><span>Macca</span><b>−3</b></li>
+    <li><i>2</i><span>Tash</span><b>−1</b></li>
+    <li><i>3</i><span>Jess</span><b>E</b></li>
+    <li><i>4</i><span>Big Dave</span><b>+2</b></li>
+    <li><i>5</i><span>Kev</span><b>+4</b></li>
+  </ol>
 </div></div>
+  <p class="cap">Sample game.</p>
+</div>
 
 <div class="in">
-  <figure class="photo">
-    <div class="ph">Photo from a real pub golf night goes here.<br>Landscape works best.</div>
-    <figcaption>Caption goes here: who, which pub, which hole.</figcaption>
-  </figure>
-
   <section>
     <h2>How it works</h2>
     <p>Before the first pub, put in the course: each pub, the drink you're having there, and the par, which is how many sips it should take. Add everyone's names.</p>
