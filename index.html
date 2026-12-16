@@ -3,35 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1b2e">
+<meta name="theme-color" content="#173a2e">
 <title>Fore Pints</title>
-<meta name="claude:search" content="Home page for Fore Pints, a free pub golf scorecard that runs in the browser. Opens on an illustrated night scene of an Australian corner pub with a chalkboard leaderboard above it and friends celebrating outside, then explains how it works and the house rules. Night navy, gold and cream pub look with serif headings and chalk handwriting.">
+<meta name="claude:search" content="Home page for Fore Pints, a free pub golf scorecard that runs in the browser. A bottle-green hero with the app on a phone, an illustrated night scene of an Australian corner pub with a chalkboard leaderboard, then how it works in four steps, par and penalties, features, questions and a final call to start a game. Pub look in green, gold, cream and night navy.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E %3Crect width='120' height='120' rx='22' fill='%23173a2e'/%3E %3Crect x='8' y='8' width='104' height='104' rx='16' fill='none' stroke='%23c9a24b' stroke-width='3'/%3E %3Cpath d='M38 56 H82 L77 96 H43 Z' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linejoin='round'/%3E %3Cpath d='M58 88 V24' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round'/%3E %3Cpath d='M61 22 L86 32 L61 42 Z' fill='%23c9a24b'/%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--night:#0f1b2e;--green:#173a2e;--gold:#c9a24b;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#d9cdb1;--hd:"DM Serif Display",Georgia,"Times New Roman",serif;--chalk:"Caveat","Bradley Hand","Comic Sans MS",cursive}
+:root{color-scheme:light;--green:#173a2e;--green2:#10291f;--night:#0f1b2e;--gold:#c9a24b;--goldt:#8a6a1f;--cream:#f5eedb;--paper:#fbf7ee;--ink:#1c1a16;--ink2:#5d574b;--ground:#f1e9d6;--line:#1c1a16;--soft:#d9cdb1;--ox:#8a2432;--hd:"DM Serif Display",Georgia,"Times New Roman",serif;--chalk:"Caveat","Bradley Hand","Comic Sans MS",cursive;--pop:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--ground);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:var(--hd);font-weight:400;line-height:1.05;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--ground);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.04;margin:0}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.in{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--ink)}
-.mark{width:34px;height:34px;display:block;flex:none}
-header{background:var(--night);color:var(--cream);padding-top:env(safe-area-inset-top,0px)}
-header .in{display:flex;align-items:center;gap:10px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:var(--hd);font-size:21px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
-header .btn{min-height:42px;padding:0 16px;font-size:15px}
-.night{background:var(--night);color:var(--cream);padding-top:clamp(28px,6vw,64px)}
-.night h1{font-size:clamp(42px,8vw,72px)}
-.night p{margin-top:18px;max-width:34em;color:#d9d3c4}
-.night .btn{margin-top:26px}
-.scene{position:relative;max-width:760px;margin:clamp(8px,3vw,24px) auto 0;container-type:inline-size}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,9vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--ink);transition:transform .25s var(--pop)}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;border:2px solid var(--gold);color:var(--cream)}
+.mark{width:36px;height:36px;display:block;flex:none}
+.word{font-family:var(--hd);font-size:21px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+
+.nav{position:sticky;top:0;z-index:10;background:var(--green);color:var(--cream);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgb(201 162 75/.35)}
+.nav .in{display:flex;align-items:center;gap:22px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.nav .links{display:flex;gap:22px}
+.nav .links a{text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:var(--gold)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:820px){.nav .links{display:none}}
+
+.hero{background:var(--green);color:var(--cream);padding-top:clamp(32px,6vw,72px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:end}
+.kick{font-weight:700;font-size:15px;color:var(--gold);margin-bottom:14px}
+.hero h1{font-size:clamp(46px,7.6vw,92px)}
+.hero h1 span{color:var(--gold);white-space:nowrap}
+.hero .lede{font-size:clamp(18px,2vw,21px);margin-top:20px;max-width:30em;color:#e4dcc6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 clamp(36px,6vw,72px);padding:0;list-style:none;font-weight:700;font-size:15px}
+.chips li{padding:8px 12px}
+.chips li:first-child{background:var(--cream);color:var(--green)}
+.chips li:last-child{border:2px solid var(--cream)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.phwrap{position:relative;justify-self:center;width:min(320px,100%)}
+.phone{background:#0d0f0e;border-radius:44px 44px 0 0;padding:11px 11px 0;box-shadow:0 30px 70px rgb(0 0 0/.35)}
+.scr{background:var(--ground);border-radius:34px 34px 0 0;overflow:hidden;color:var(--ink);font-size:14px}
+.scr .bar{background:var(--green);color:var(--cream);padding:18px 18px 16px}
+.scr .bar small{display:block;font-weight:600;font-size:13px;color:#d9d0b8}
+.scr .bar b{font-family:var(--hd);font-weight:400;font-size:30px;display:block;line-height:1.05;margin:4px 0 2px}
+.scr .bar span{font-weight:600;color:#e4dcc6}
+.prog{display:flex;gap:4px;margin-top:12px}
+.prog i{flex:1;height:5px;border-radius:3px;background:rgb(255 255 255/.25)}
+.prog i.d{background:var(--cream)}
+.scr ul{list-style:none;margin:0;padding:10px}
+.scr li{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.scr li .n{flex:1;font-family:var(--hd);font-size:17px}
+.scr li .n small{display:block;font-family:-apple-system,system-ui,sans-serif;color:var(--ink2);font-size:13px}
+.scr li .c{display:flex;align-items:center;gap:8px}
+.scr li .c i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;background:#ebe2cc}
+.scr li .c i.p{background:var(--green);color:var(--cream)}
+.scr li .c b{font-family:var(--hd);font-weight:400;font-size:22px;min-width:1.2ch;text-align:center}
+.tag{position:absolute;left:-14px;top:38%;background:var(--cream);color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgb(0 0 0/.25);display:flex;gap:8px;align-items:center;animation:bob 3.4s ease-in-out infinite}
+.tag em{font-style:normal;color:var(--ink2);font-weight:500}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+.night{background:var(--night);color:var(--cream);padding-top:clamp(56px,9vw,104px)}
+.night .head{text-align:center;margin:0 auto}
+.night .head p{color:#c9c3b3}
+.scene{position:relative;max-width:820px;margin:clamp(20px,4vw,40px) auto 0;container-type:inline-size}
 .scene svg{display:block;width:100%;height:auto}
-@media(min-width:780px){.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+@media(min-width:840px){.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
 .board{position:absolute;left:18.5%;top:15.8%;width:63%;height:30.4%;padding:2.2cqw 3.4cqw;font-family:var(--chalk);color:#f1efe6;display:flex;flex-direction:column}
 .bt{display:flex;justify-content:space-between;align-items:baseline;font-size:4.4cqw;line-height:1;border-bottom:.3cqw solid rgb(241 239 230/.45);padding-bottom:1.2cqw;color:#e9dcae}
 .bt span:last-child{font-size:3.4cqw;color:#cfc9b6}
@@ -41,119 +86,232 @@ header .btn{min-height:42px;padding:0 16px;font-size:15px}
 .board li:nth-child(1) i{background:#c9a24b;color:#1c1a16}.board li:nth-child(2) i{background:#c9ced6;color:#1c1a16}.board li:nth-child(3) i{background:#c8895a;color:#1c1a16}
 .board b{font-weight:700;font-size:5cqw}
 .board li:nth-child(-n+2) b{color:#f0d27a}
-.cap{font-size:14px;color:#9d97a8;text-align:center;padding:10px 0 18px;margin:0}
-section{padding-block:clamp(44px,7vw,72px) 0}
-h2{font-size:clamp(30px,5vw,40px);margin-bottom:14px}
-section p+p{margin-top:14px}
-.rules{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.rules li{display:flex;gap:16px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
-.rules b{font-family:var(--hd);font-weight:400;font-size:20px;white-space:nowrap}
-.course{margin-top:18px;border:1px solid var(--line);background:var(--paper);border-radius:6px;overflow:hidden}
-.course div{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink2)}
-.course div:last-child{border-bottom:0}
-.course span:first-child{font-family:var(--hd);color:var(--ink);font-size:20px}
-.go{padding-block:clamp(44px,7vw,72px)}
-footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:15px;color:var(--ink2)}
+.cap{font-size:14px;color:#9d97a8;text-align:center;padding:12px 0 22px}
+
+.head{max-width:720px;margin-bottom:clamp(32px,5vw,52px)}
+.head h2{font-size:clamp(38px,5.6vw,64px)}
+.head p{margin-top:14px;color:var(--ink2);font-size:19px}
+.how{background:var(--ground)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step{background:var(--paper);border:2px solid var(--line);padding:22px 20px 26px}
+.step .k{font-family:var(--hd);font-size:40px;color:var(--ox);line-height:1}
+.step h3{font-size:26px;margin:14px 0 8px}
+.step h3 em{font-style:normal;color:var(--ox)}
+.step p{color:var(--ink2);font-size:16px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.two{background:var(--paper)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:28px 26px 30px;border:2px solid var(--line)}
+.card.g{background:var(--green);color:var(--cream);border-color:var(--green)}
+.card h3{font-size:clamp(34px,4.4vw,48px)}
+.card p{margin-top:12px;font-size:17px}
+.card.g p{color:#e4dcc6}
+.card ul{margin:18px 0 0;padding:0;list-style:none}
+.card li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgb(28 26 22/.18)}
+.card.g li{border-color:rgb(245 238 219/.22)}
+.card li b{font-family:var(--hd);font-weight:400;font-size:20px;white-space:nowrap}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+.feat .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);border-left:2px solid var(--line)}
+.feat .grid div{padding:24px 22px 28px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+.feat h3{font-size:24px;margin-bottom:8px}
+.feat p{color:var(--ink2);font-size:16px}
+@media(max-width:900px){.feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat .grid{grid-template-columns:minmax(0,1fr)}}
+
+.care{background:var(--green2);color:var(--cream)}
+.care .head p{color:#cfc6ad}
+.care .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.care h3{font-size:24px;color:var(--gold);margin-bottom:8px}
+.care p{color:#d9d0b8;font-size:16px}
+@media(max-width:760px){.care .grid{grid-template-columns:minmax(0,1fr)}}
+
+.faq .list{max-width:820px;border-top:2px solid var(--line)}
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-family:var(--hd);font-size:clamp(21px,2.4vw,25px);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:30px;color:var(--ox)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 22px;color:var(--ink2);max-width:62ch}
+
+.get{background:var(--green);color:var(--cream);text-align:center}
+.get h2{font-size:clamp(46px,7.4vw,88px)}
+.get p{font-size:20px;margin:16px auto 30px;max-width:30em;color:#e4dcc6}
+footer{padding-block:34px 46px;font-size:15px;color:var(--ink2)}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+footer .note{flex-basis:100%;border-top:1px solid var(--soft);padding-top:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg><span>Fore Pints</span></a>
+<header class="nav"><div class="in">
+  <a class="brand" href="#top" aria-label="Fore Pints, back to top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg><span class="word">Fore Pints</span></a>
+  <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="play.html">Start a game</a>
 </div></header>
 
 <main id="top">
-<div class="night">
+<section class="hero">
   <div class="in">
-    <h1>A scorecard for pub golf.</h1>
-    <p>Pick your pubs, give each drink a par, and count everyone's sips on one phone. Lowest score at the last pub wins. Nothing to download, and no paper scorecard going soggy on the bar.</p>
-    <a class="btn" href="play.html">Start a game</a>
+    <div>
+      <p class="kick">The pub golf scorecard</p>
+      <h1>Nine pubs. <span>One scorecard.</span></h1>
+      <p class="lede">Pick the pubs, set a par for every drink and count the sips on one phone. Lowest score at the last pub wins, and nobody has to keep the soggy bit of paper.</p>
+      <div class="cta"><a class="btn" href="play.html">Start a game</a><a class="btn o" href="#how">How it works</a></div>
+      <ul class="chips"><li>Any number of mates</li><li>Free. Nothing to download.</li></ul>
+    </div>
+    <div class="phwrap">
+      <div class="phone" role="img" aria-label="Fore Pints on a phone: hole 6 at the Railway, a schooner, par 2, with four players counting sips">
+        <div class="scr">
+          <div class="bar"><small>Hole 6 of 9</small><b>The Railway</b><span>Schooner · Par 2</span><div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i></div></div>
+          <ul>
+            <li><span class="n">Macca<small>3 under</small></span><span class="c"><i>−</i><b>1</b><i class="p">+</i></span></li>
+            <li><span class="n">Tash<small>1 under</small></span><span class="c"><i>−</i><b>2</b><i class="p">+</i></span></li>
+            <li><span class="n">Jess<small>level par</small></span><span class="c"><i>−</i><b>2</b><i class="p">+</i></span></li>
+            <li><span class="n">Big Dave<small>2 over</small></span><span class="c"><i>−</i><b>4</b><i class="p">+</i></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tag" aria-hidden="true"><i></i>Macca <em>birdie on 6</em></div>
+    </div>
   </div>
+</section>
+
+<section class="night" aria-labelledby="board-h">
+  <div class="in head"><h2 id="board-h">Top of the chalkboard.</h2><p>The table updates after every sip, so everyone knows who's leading and who's shouting the next round.</p></div>
   <div class="scene"><svg viewBox="0 0 800 1000" aria-hidden="true">
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b2e"/><stop offset=".5" stop-color="#28284f"/><stop offset=".74" stop-color="#5c4675"/><stop offset=".86" stop-color="#b8727f"/></linearGradient>
-<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f0a145"/></linearGradient>
-<linearGradient id="beer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3c25a"/><stop offset="1" stop-color="#d98d2b"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-<pattern id="lace" width="18" height="34" patternUnits="userSpaceOnUse"><rect width="18" height="34" fill="none"/><circle cx="9" cy="17" r="6" fill="none" stroke="#231e38" stroke-width="2.5"/><line x1="0" y1="0" x2="0" y2="34" stroke="#231e38" stroke-width="2.5"/><path d="M0 0 Q9 10 18 0" fill="none" stroke="#231e38" stroke-width="2"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b2e"/><stop offset=".45" stop-color="#25264c"/><stop offset=".68" stop-color="#4f3f70"/><stop offset=".8" stop-color="#9a6280"/><stop offset=".9" stop-color="#d98d7c"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7ad"/><stop offset="1" stop-color="#f09b3e"/></linearGradient>
+<linearGradient id="beer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c95e"/><stop offset="1" stop-color="#d4852a"/></linearGradient>
+<linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc56a" stop-opacity=".42"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f5480"/><stop offset="1" stop-color="#3f3760"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c8" stop-opacity=".22"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#fff6dc" stop-opacity=".35"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+<pattern id="lace" width="18" height="34" patternUnits="userSpaceOnUse"><circle cx="9" cy="17" r="6" fill="none" stroke="#211c36" stroke-width="2.5"/><line x1="0" y1="0" x2="0" y2="34" stroke="#211c36" stroke-width="2.5"/><path d="M0 0 Q9 10 18 0 M0 34 Q9 24 18 34" fill="none" stroke="#211c36" stroke-width="2"/></pattern>
 </defs>
 <rect width="800" height="1000" fill="url(#sky)"/>
-<g fill="#fff" opacity=".75"><circle cx="341" cy="164" r="2"/><circle cx="676" cy="59" r="1"/><circle cx="558" cy="106" r="1.6"/><circle cx="606" cy="69" r="1.2"/><circle cx="48" cy="98" r="2"/><circle cx="438" cy="81" r="1.2"/><circle cx="102" cy="444" r="1"/><circle cx="589" cy="136" r="1.2"/><circle cx="655" cy="73" r="2"/><circle cx="60" cy="236" r="1"/><circle cx="580" cy="146" r="1.6"/><circle cx="439" cy="157" r="1"/><circle cx="594" cy="325" r="1.2"/><circle cx="115" cy="202" r="1.6"/><circle cx="109" cy="74" r="1"/><circle cx="643" cy="220" r="2"/><circle cx="706" cy="554" r="2"/><circle cx="331" cy="486" r="2"/><circle cx="380" cy="316" r="1.2"/><circle cx="194" cy="259" r="1"/><circle cx="598" cy="317" r="2"/><circle cx="361" cy="469" r="1.6"/><circle cx="633" cy="84" r="1"/><circle cx="534" cy="438" r="1.2"/><circle cx="785" cy="360" r="1.2"/><circle cx="510" cy="441" r="1"/><circle cx="694" cy="89" r="1.6"/><circle cx="358" cy="368" r="2"/><circle cx="603" cy="477" r="1"/><circle cx="105" cy="286" r="2"/><circle cx="723" cy="76" r="1"/><circle cx="758" cy="327" r="2"/><circle cx="301" cy="405" r="1.6"/><circle cx="33" cy="482" r="1.6"/><circle cx="182" cy="129" r="2"/><circle cx="70" cy="233" r="1.6"/><circle cx="142" cy="263" r="2"/><circle cx="410" cy="518" r="1"/><circle cx="180" cy="469" r="2"/><circle cx="572" cy="294" r="1.2"/></g>
-<path d="M0 760 V712 H48 V690 H96 V718 H150 V700 H190 V760 Z M620 760 V704 H664 V684 H712 V710 H760 V694 H800 V760 Z" fill="#3a3060"/>
-<g stroke="#2a2347" fill="#2a2347" stroke-linecap="round"><path d="M708 760 Q704 680 722 600" fill="none" stroke-width="9"/><path d="M722 600 q-40 -6 -64 22 q34 -10 64 -22z M722 600 q38 -14 66 10 q-36 -4 -66 -10z M722 600 q-18 -30 -50 -36 q30 12 50 36z M722 600 q14 -34 46 -40 q-28 16 -46 40z" stroke-width="2"/></g>
-<g fill="#1d1a2e"><rect x="292" y="476" width="16" height="130"/><rect x="492" y="476" width="16" height="130"/></g>
-<g><line x1="235" y1="140" x2="235" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="215" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
-<line x1="400" y1="140" x2="400" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="380" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
-<line x1="565" y1="140" x2="565" y2="112" stroke="#1d1a2e" stroke-width="5"/><rect x="545" y="100" width="40" height="13" rx="3" fill="#efe6cf"/>
-<path d="M215 113 L255 113 L300 300 L170 300Z M380 113 L420 113 L465 300 L335 300Z M545 113 L585 113 L630 300 L500 300Z" fill="#fff3cf" opacity=".06"/></g>
+<g fill="#fff"><circle cx="471" cy="484" r="1.5" opacity="0.6"/><circle cx="197" cy="495" r="2" opacity="0.6"/><circle cx="104" cy="465" r="1.2" opacity="0.6"/><circle cx="100" cy="50" r="2" opacity="1"/><circle cx="471" cy="169" r="2" opacity="0.4"/><circle cx="549" cy="72" r="0.8" opacity="0.4"/><circle cx="202" cy="255" r="2" opacity="0.4"/><circle cx="483" cy="342" r="1.5" opacity="0.6"/><circle cx="539" cy="247" r="1.2" opacity="1"/><circle cx="12" cy="95" r="1.5" opacity="0.8"/><circle cx="424" cy="93" r="1.2" opacity="0.8"/><circle cx="784" cy="243" r="2" opacity="0.8"/><circle cx="38" cy="79" r="2" opacity="0.4"/><circle cx="418" cy="118" r="1.2" opacity="1"/><circle cx="76" cy="25" r="0.8" opacity="0.6"/><circle cx="222" cy="61" r="1.5" opacity="1"/><circle cx="733" cy="414" r="1.5" opacity="0.4"/><circle cx="587" cy="211" r="1.2" opacity="0.8"/><circle cx="97" cy="326" r="1.2" opacity="0.4"/><circle cx="427" cy="128" r="1" opacity="0.6"/><circle cx="731" cy="111" r="0.8" opacity="0.4"/><circle cx="484" cy="506" r="1" opacity="0.6"/><circle cx="466" cy="203" r="1" opacity="1"/><circle cx="667" cy="400" r="0.8" opacity="1"/><circle cx="438" cy="225" r="0.8" opacity="0.8"/><circle cx="614" cy="319" r="0.8" opacity="0.6"/><circle cx="199" cy="411" r="2" opacity="0.4"/><circle cx="51" cy="157" r="1" opacity="1"/><circle cx="272" cy="17" r="2" opacity="0.8"/><circle cx="311" cy="403" r="0.8" opacity="0.4"/><circle cx="100" cy="221" r="2" opacity="0.6"/><circle cx="23" cy="385" r="1.2" opacity="1"/><circle cx="138" cy="503" r="2" opacity="0.6"/><circle cx="403" cy="195" r="1" opacity="0.8"/><circle cx="241" cy="263" r="1" opacity="0.6"/><circle cx="765" cy="209" r="1.5" opacity="1"/><circle cx="626" cy="88" r="1.5" opacity="0.4"/><circle cx="114" cy="119" r="0.8" opacity="0.8"/><circle cx="252" cy="409" r="1.2" opacity="1"/><circle cx="618" cy="510" r="1.2" opacity="0.6"/><circle cx="745" cy="78" r="1" opacity="0.6"/><circle cx="498" cy="83" r="1.2" opacity="0.6"/><circle cx="216" cy="24" r="0.8" opacity="0.8"/><circle cx="429" cy="464" r="1" opacity="0.4"/><circle cx="55" cy="188" r="1.2" opacity="0.8"/><circle cx="551" cy="142" r="0.8" opacity="0.8"/><circle cx="149" cy="469" r="1.2" opacity="0.6"/><circle cx="612" cy="43" r="0.8" opacity="1"/><circle cx="374" cy="327" r="0.8" opacity="0.4"/><circle cx="620" cy="84" r="1.5" opacity="0.4"/><circle cx="756" cy="326" r="1.2" opacity="0.6"/><circle cx="82" cy="85" r="1.5" opacity="0.8"/><circle cx="762" cy="53" r="1" opacity="0.8"/><circle cx="368" cy="94" r="1.5" opacity="0.4"/><circle cx="435" cy="38" r="1.5" opacity="0.4"/><circle cx="647" cy="399" r="1.5" opacity="0.4"/><circle cx="631" cy="81" r="0.8" opacity="0.4"/><circle cx="662" cy="126" r="1.2" opacity="1"/><circle cx="753" cy="346" r="1.5" opacity="1"/><circle cx="459" cy="481" r="2" opacity="0.4"/><circle cx="539" cy="38" r="1.2" opacity="0.4"/><circle cx="500" cy="30" r="1" opacity="0.4"/><circle cx="517" cy="505" r="1.2" opacity="0.4"/><circle cx="384" cy="316" r="1" opacity="0.6"/><circle cx="538" cy="181" r="1.2" opacity="1"/><circle cx="518" cy="255" r="1.2" opacity="1"/><circle cx="689" cy="264" r="1" opacity="1"/><circle cx="780" cy="213" r="1" opacity="1"/><circle cx="232" cy="332" r="1" opacity="0.6"/><circle cx="145" cy="516" r="1.2" opacity="0.4"/></g>
+<circle cx="690" cy="96" r="90" fill="url(#moon)"/><circle cx="690" cy="96" r="24" fill="#f7efd8"/><circle cx="699" cy="90" r="21" fill="#e9dfc4" opacity=".35"/>
+<g opacity=".7"><path d="M-20 560 q60 -30 140 -10 q50 -26 120 -4 q40 4 30 20 h-300z" fill="#3a3366"/><path d="M-20 572 q150 -10 290 4" stroke="#c07a86" stroke-width="3" fill="none" opacity=".5"/>
+<path d="M520 520 q70 -26 150 -6 q40 -18 110 0 q30 10 20 22 h-290z" fill="#3a3366"/><path d="M520 534 q140 -10 290 2" stroke="#c07a86" stroke-width="3" fill="none" opacity=".5"/></g>
+<path d="M0 760 V708 H40 V688 H92 V716 H140 V698 H196 V760 Z M610 760 V702 H656 V680 H708 V708 H750 V692 H800 V760 Z" fill="#352c59"/>
+<g fill="#f4c66b" opacity=".55"><rect x="14" y="700" width="4" height="5"/><rect x="30" y="712" width="4" height="5"/><rect x="70" y="696" width="4" height="5"/><rect x="104" y="706" width="4" height="5"/><rect x="126" y="722" width="4" height="5"/><rect x="160" y="712" width="4" height="5"/><rect x="640" y="700" width="4" height="5"/><rect x="676" y="690" width="4" height="5"/><rect x="700" y="716" width="4" height="5"/><rect x="732" y="702" width="4" height="5"/><rect x="752" y="724" width="4" height="5"/><rect x="780" y="708" width="4" height="5"/><rect x="46" y="730" width="4" height="5"/><rect x="666" y="730" width="4" height="5"/></g>
+<g fill="#241d42"><path d="M560 760 q-20 -80 30 -110 q40 -40 90 -10 q50 10 40 70 q-6 40 -30 50z"/><path d="M0 760 q10 -70 60 -80 q50 -20 70 30 q20 40 -10 50z"/></g>
+<g stroke="#241d42" stroke-linecap="round"><path d="M736 770 Q730 676 752 590" fill="none" stroke-width="10"/></g>
+<g fill="#241d42"><path d="M752 590 q-46 -4 -72 26 q38 -12 72 -26z M752 590 q42 -16 74 8 q-40 -4 -74 -8z M752 590 q-20 -34 -56 -40 q34 12 56 40z M752 590 q16 -38 52 -44 q-32 18 -52 44z M752 590 q-4 -40 8 -60 q2 30 -8 60z"/></g>
+<g fill="#1a1729"><rect x="292" y="476" width="16" height="122"/><rect x="492" y="476" width="16" height="122"/><path d="M300 520 L500 560 M300 560 L500 520" stroke="#1a1729" stroke-width="5"/></g>
+<g><path d="M215 113 L255 113 L305 330 L165 330Z" fill="url(#cone)"/><line x1="235" y1="140" x2="235" y2="112" stroke="#1a1729" stroke-width="5"/><rect x="215" y="100" width="40" height="13" rx="3" fill="#f3ead2"/><ellipse cx="235" cy="114" rx="34" ry="10" fill="#fff1c8" opacity=".25"/><path d="M380 113 L420 113 L470 330 L330 330Z" fill="url(#cone)"/><line x1="400" y1="140" x2="400" y2="112" stroke="#1a1729" stroke-width="5"/><rect x="380" y="100" width="40" height="13" rx="3" fill="#f3ead2"/><ellipse cx="400" cy="114" rx="34" ry="10" fill="#fff1c8" opacity=".25"/><path d="M545 113 L585 113 L635 330 L495 330Z" fill="url(#cone)"/><line x1="565" y1="140" x2="565" y2="112" stroke="#1a1729" stroke-width="5"/><rect x="545" y="100" width="40" height="13" rx="3" fill="#f3ead2"/><ellipse cx="565" cy="114" rx="34" ry="10" fill="#fff1c8" opacity=".25"/></g>
 <rect x="128" y="138" width="544" height="344" rx="8" fill="#173a2e" stroke="#c9a24b" stroke-width="4"/>
 <rect x="148" y="158" width="504" height="304" rx="3" fill="#1f2624"/>
-<circle cx="70" cy="578" r="110" fill="url(#glow)"/>
-<path d="M28 1000 V575 Q28 556 50 556 H66" fill="none" stroke="#17142a" stroke-width="7"/><ellipse cx="70" cy="560" rx="17" ry="7" fill="#fff0c4"/>
-<rect x="70" y="590" width="660" height="34" fill="#2a2440"/><rect x="58" y="620" width="684" height="8" fill="#1b1730"/>
-<rect x="80" y="628" width="640" height="136" fill="#4a4166"/>
-<g fill="url(#win)" stroke="#2a2440" stroke-width="4"><rect x="112" y="648" width="64" height="96"/><rect x="232" y="648" width="64" height="96"/><rect x="368" y="648" width="64" height="96"/><rect x="488" y="648" width="64" height="96"/><rect x="608" y="648" width="64" height="96"/></g>
-<g stroke="#2a2440" stroke-width="3"><line x1="144" y1="648" x2="144" y2="744"/><line x1="112" y1="690" x2="176" y2="690"/><line x1="264" y1="648" x2="264" y2="744"/><line x1="232" y1="690" x2="296" y2="690"/><line x1="400" y1="648" x2="400" y2="744"/><line x1="368" y1="690" x2="432" y2="690"/><line x1="520" y1="648" x2="520" y2="744"/><line x1="488" y1="690" x2="552" y2="690"/><line x1="640" y1="648" x2="640" y2="744"/><line x1="608" y1="690" x2="672" y2="690"/></g>
-<rect x="58" y="628" width="684" height="16" fill="url(#lace)"/>
-<rect x="58" y="724" width="684" height="4" fill="#231e38"/><rect x="58" y="728" width="684" height="34" fill="url(#lace)"/>
-<rect x="56" y="762" width="688" height="10" fill="#231e38"/>
-<rect x="80" y="772" width="640" height="180" fill="#3b3456"/>
-<g fill="url(#win)" stroke="#231e38" stroke-width="4"><rect x="104" y="792" width="104" height="160"/><rect x="252" y="800" width="72" height="152"/><rect x="368" y="792" width="104" height="160"/><rect x="512" y="800" width="72" height="152"/><rect x="616" y="792" width="88" height="160"/></g>
-<g stroke="#c98637" stroke-width="5" opacity=".55"><line x1="104" y1="900" x2="208" y2="900"/><line x1="368" y1="900" x2="472" y2="900"/><line x1="616" y1="900" x2="704" y2="900"/></g>
-<g fill="#231e38"><rect x="64" y="628" width="7" height="324"/><rect x="232" y="628" width="7" height="324"/><rect x="396" y="628" width="7" height="324"/><rect x="560" y="628" width="7" height="324"/><rect x="729" y="628" width="7" height="324"/></g>
-<path d="M736 790 H782" stroke="#231e38" stroke-width="5"/><line x1="752" y1="790" x2="752" y2="802" stroke="#231e38" stroke-width="2"/><line x1="776" y1="790" x2="776" y2="802" stroke="#231e38" stroke-width="2"/>
+<path d="M150 160 L380 160 L250 460 L150 460Z" fill="#fff" opacity=".025"/>
+<rect x="70" y="566" width="660" height="26" fill="#3a3256"/><text x="400" y="586" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="19" letter-spacing="4" fill="#c9a24b">FORE PINTS HOTEL</text>
+<rect x="66" y="592" width="668" height="30" fill="#2a2440"/><rect x="58" y="618" width="684" height="9" fill="#1b1730"/>
+<rect x="80" y="627" width="640" height="136" fill="url(#front)"/>
+<rect x="80" y="627" width="5" height="136" fill="#8b7fae" opacity=".5"/>
+<rect x="112" y="648" width="64" height="96" fill="url(#win)"/><g stroke="#2a2440" stroke-width="3"><line x1="144" y1="648" x2="144" y2="744"/><line x1="112" y1="692" x2="176" y2="692"/></g><rect x="112" y="648" width="64" height="96" fill="none" stroke="#231e38" stroke-width="4"/><rect x="232" y="648" width="64" height="96" fill="url(#win)"/><g stroke="#2a2440" stroke-width="3"><line x1="264" y1="648" x2="264" y2="744"/><line x1="232" y1="692" x2="296" y2="692"/></g><rect x="232" y="648" width="64" height="96" fill="none" stroke="#231e38" stroke-width="4"/><rect x="368" y="648" width="64" height="96" fill="url(#win)"/><g stroke="#2a2440" stroke-width="3"><line x1="400" y1="648" x2="400" y2="744"/><line x1="368" y1="692" x2="432" y2="692"/></g><rect x="368" y="648" width="64" height="96" fill="none" stroke="#231e38" stroke-width="4"/><rect x="488" y="648" width="64" height="96" fill="url(#win)"/><g stroke="#2a2440" stroke-width="3"><line x1="520" y1="648" x2="520" y2="744"/><line x1="488" y1="692" x2="552" y2="692"/></g><rect x="488" y="648" width="64" height="96" fill="none" stroke="#231e38" stroke-width="4"/><rect x="608" y="648" width="64" height="96" fill="url(#win)"/><g stroke="#2a2440" stroke-width="3"><line x1="640" y1="648" x2="640" y2="744"/><line x1="608" y1="692" x2="672" y2="692"/></g><rect x="608" y="648" width="64" height="96" fill="none" stroke="#231e38" stroke-width="4"/>
+<rect x="58" y="627" width="684" height="16" fill="url(#lace)"/>
+<rect x="58" y="723" width="684" height="4" fill="#211c36"/><rect x="58" y="727" width="684" height="34" fill="url(#lace)"/>
+<rect x="56" y="761" width="688" height="11" fill="#211c36"/><rect x="56" y="772" width="688" height="10" fill="#000" opacity=".25"/>
+<rect x="80" y="772" width="640" height="180" fill="url(#front)" opacity=".85"/>
+<rect x="102" y="792" width="108" height="160" fill="url(#win)"/><g stroke="#b06a26" stroke-width="2" opacity=".55"><line x1="108" y1="846.4" x2="204" y2="846.4"/><line x1="108" y1="868.8" x2="204" y2="868.8"/></g><rect x="110" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="119" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="128" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="137" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="146" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="155" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="164" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="173" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="182" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="191" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><line x1="156.0" y1="792" x2="156.0" y2="808" stroke="#7a4a1c" stroke-width="1.5"/><path d="M148.0 814 a8 8 0 0 1 16 0z" fill="#fff4cf"/><circle cx="156.0" cy="816" r="18" fill="#fff4cf" opacity=".25"/><g fill="#a5612a" opacity=".55"><circle cx="134.4" cy="897.6" r="9"/><path d="M118.4 952 q0 -26 16 -26 q16 0 16 26z"/><circle cx="179.76" cy="891.2" r="8"/><path d="M165.76 952 q0 -28 14 -28 q14 0 14 28z"/></g><rect x="102" y="792" width="108" height="160" fill="none" stroke="#211c36" stroke-width="4"/><rect x="250" y="806" width="74" height="146" fill="url(#win)"/><g stroke="#b06a26" stroke-width="2" opacity=".55"><line x1="256" y1="855.64" x2="318" y2="855.64"/><line x1="256" y1="876.08" x2="318" y2="876.08"/></g><rect x="258" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="267" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="276" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="285" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="294" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="303" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><line x1="287.0" y1="806" x2="287.0" y2="822" stroke="#7a4a1c" stroke-width="1.5"/><path d="M279.0 828 a8 8 0 0 1 16 0z" fill="#fff4cf"/><circle cx="287.0" cy="830" r="18" fill="#fff4cf" opacity=".25"/><g fill="#a5612a" opacity=".55"><circle cx="272.2" cy="902.36" r="9"/><path d="M256.2 952 q0 -26 16 -26 q16 0 16 26z"/><circle cx="303.28" cy="896.52" r="8"/><path d="M289.28 952 q0 -28 14 -28 q14 0 14 28z"/></g><rect x="250" y="806" width="74" height="146" fill="none" stroke="#211c36" stroke-width="4"/><rect x="366" y="792" width="108" height="160" fill="url(#win)"/><g stroke="#b06a26" stroke-width="2" opacity=".55"><line x1="372" y1="846.4" x2="468" y2="846.4"/><line x1="372" y1="868.8" x2="468" y2="868.8"/></g><rect x="374" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="383" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="392" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="401" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="410" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="419" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="428" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="437" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="446" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="455" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><line x1="420.0" y1="792" x2="420.0" y2="808" stroke="#7a4a1c" stroke-width="1.5"/><path d="M412.0 814 a8 8 0 0 1 16 0z" fill="#fff4cf"/><circle cx="420.0" cy="816" r="18" fill="#fff4cf" opacity=".25"/><g fill="#a5612a" opacity=".55"><circle cx="398.4" cy="897.6" r="9"/><path d="M382.4 952 q0 -26 16 -26 q16 0 16 26z"/><circle cx="443.76" cy="891.2" r="8"/><path d="M429.76 952 q0 -28 14 -28 q14 0 14 28z"/></g><rect x="366" y="792" width="108" height="160" fill="none" stroke="#211c36" stroke-width="4"/><rect x="510" y="806" width="74" height="146" fill="url(#win)"/><g stroke="#b06a26" stroke-width="2" opacity=".55"><line x1="516" y1="855.64" x2="578" y2="855.64"/><line x1="516" y1="876.08" x2="578" y2="876.08"/></g><rect x="518" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="527" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="536" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="545" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="554" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="563" y="846.64" width="4" height="9" fill="#9a5a20" opacity=".55"/><line x1="547.0" y1="806" x2="547.0" y2="822" stroke="#7a4a1c" stroke-width="1.5"/><path d="M539.0 828 a8 8 0 0 1 16 0z" fill="#fff4cf"/><circle cx="547.0" cy="830" r="18" fill="#fff4cf" opacity=".25"/><g fill="#a5612a" opacity=".55"><circle cx="532.2" cy="902.36" r="9"/><path d="M516.2 952 q0 -26 16 -26 q16 0 16 26z"/><circle cx="563.28" cy="896.52" r="8"/><path d="M549.28 952 q0 -28 14 -28 q14 0 14 28z"/></g><rect x="510" y="806" width="74" height="146" fill="none" stroke="#211c36" stroke-width="4"/><rect x="614" y="792" width="92" height="160" fill="url(#win)"/><g stroke="#b06a26" stroke-width="2" opacity=".55"><line x1="620" y1="846.4" x2="700" y2="846.4"/><line x1="620" y1="868.8" x2="700" y2="868.8"/></g><rect x="622" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="631" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="640" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="649" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="658" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="667" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="676" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><rect x="685" y="837.4" width="4" height="9" fill="#9a5a20" opacity=".55"/><line x1="660.0" y1="792" x2="660.0" y2="808" stroke="#7a4a1c" stroke-width="1.5"/><path d="M652.0 814 a8 8 0 0 1 16 0z" fill="#fff4cf"/><circle cx="660.0" cy="816" r="18" fill="#fff4cf" opacity=".25"/><g fill="#a5612a" opacity=".55"><circle cx="641.6" cy="897.6" r="9"/><path d="M625.6 952 q0 -26 16 -26 q16 0 16 26z"/><circle cx="680.24" cy="891.2" r="8"/><path d="M666.24 952 q0 -28 14 -28 q14 0 14 28z"/></g><rect x="614" y="792" width="92" height="160" fill="none" stroke="#211c36" stroke-width="4"/>
+<g fill="#211c36"><rect x="64" y="627" width="7" height="325"/><rect x="61" y="946" width="13" height="8"/><rect x="232" y="627" width="7" height="325"/><rect x="229" y="946" width="13" height="8"/><rect x="396" y="627" width="7" height="325"/><rect x="393" y="946" width="13" height="8"/><rect x="560" y="627" width="7" height="325"/><rect x="557" y="946" width="13" height="8"/><rect x="729" y="627" width="7" height="325"/><rect x="726" y="946" width="13" height="8"/></g>
+<g fill="#8b7fae" opacity=".45"><rect x="64" y="627" width="2" height="325"/><rect x="232" y="627" width="2" height="325"/><rect x="396" y="627" width="2" height="325"/><rect x="560" y="627" width="2" height="325"/><rect x="729" y="627" width="2" height="325"/></g>
+<path d="M736 790 H784" stroke="#211c36" stroke-width="5"/><line x1="752" y1="790" x2="752" y2="802" stroke="#211c36" stroke-width="2"/><line x1="776" y1="790" x2="776" y2="802" stroke="#211c36" stroke-width="2"/>
 <rect x="740" y="802" width="48" height="58" rx="3" fill="#173a2e" stroke="#c9a24b" stroke-width="2.5"/><path d="M752 826 H776 L773 850 H755 Z" fill="none" stroke="#c9a24b" stroke-width="3"/><line x1="763" y1="846" x2="763" y2="812" stroke="#c9a24b" stroke-width="3"/><path d="M765 811 L777 816 L765 821Z" fill="#c9a24b"/>
-<rect x="0" y="952" width="800" height="48" fill="#211d33"/><rect x="0" y="952" width="800" height="4" fill="#2e2946"/>
-<g fill="#ffcf7a" opacity=".16"><ellipse cx="156" cy="962" rx="80" ry="12"/><ellipse cx="420" cy="962" rx="80" ry="12"/><ellipse cx="660" cy="962" rx="64" ry="12"/></g>
-<g fill="#16132a" stroke="#ffcf7a" stroke-opacity=".28" stroke-width="1.5"><g transform="translate(205 988) scale(0.96)"><circle cx="-12" cy="-166" r="9"/><path d="M-18 -160 q-14 18 -6 40" stroke="#16132a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="14" y2="-96" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="-14" y2="-96" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(292 988) scale(1.02)"><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-28" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="38" y2="-205" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><path d="M28 -248 h24 l-3 40 h-18 Z" fill="url(#beer)"/><path d="M27 -250 h26 v8 h-26 Z" fill="#f5eedb"/></g><g transform="translate(382 988) scale(1.06)"><path d="M-17 -158 q17 -26 34 0 q-6 -8 -17 -8 q-11 0 -17 8z"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-26" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="40" y2="-100" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="42" y1="-40" x2="42" y2="-236" stroke="#e9e2cf" stroke-width="3.5" stroke-linecap="round"/><path d="M44 -236 L76 -224 L44 -212 Z" fill="#c9a24b"/></g><g transform="translate(470 988) scale(0.98)"><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-26" y2="-70" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="62" y2="-128" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(548 988) scale(1.0)"><path d="M-19 -160 q19 -22 38 0 h10 v5 h-48z"/><circle cx="0" cy="-152" r="17"/><path d="M-24 -128 Q0 -136 24 -128 L21 -62 L-21 -62 Z"/><rect x="-19" y="-66" width="15" height="66" rx="6"/><rect x="4" y="-66" width="15" height="66" rx="6"/><line x1="-20" y1="-122" x2="-30" y2="-74" stroke="#16132a" stroke-width="12" stroke-linecap="round"/><line x1="20" y1="-122" x2="28" y2="-72" stroke="#16132a" stroke-width="12" stroke-linecap="round"/></g></g>
+<rect x="0" y="952" width="800" height="48" fill="#211d33"/><rect x="0" y="952" width="800" height="4" fill="#3a3456"/><rect x="0" y="986" width="800" height="14" fill="#18152a"/>
+<g><path d="M102 952 L210 952 L240 1000 L72 1000Z" fill="url(#spill)"/><path d="M366 952 L474 952 L504 1000 L336 1000Z" fill="url(#spill)"/><path d="M614 952 L706 952 L736 1000 L584 1000Z" fill="url(#spill)"/></g>
+<ellipse cx="560" cy="992" rx="70" ry="6" fill="#f0a34a" opacity=".18"/>
+<circle cx="66" cy="566" r="120" fill="url(#glow)"/>
+<path d="M30 1000 V578 Q30 556 52 556 H62" fill="none" stroke="#141127" stroke-width="7"/><path d="M50 552 h30 l-6 10 h-18z" fill="#141127"/><ellipse cx="65" cy="563" rx="11" ry="4" fill="#fff3cc"/>
+<path d="M62 566 L130 952 L-10 952 Z" fill="url(#cone)" opacity=".7"/>
+<g fill="#141127" stroke="#ffcf7a" stroke-opacity=".38" stroke-width="1.6"><g transform="translate(196 984) scale(0.95)"><circle cx="-9" cy="-170" r="10"/><path d="M-15 -160 q-16 22 -8 46" stroke="#141127" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-23 -127 Q-27 -96 -22 -60 L22 -60 Q27 -96 23 -127 Q0 -137 -23 -127Z"/><path d="M-20 -62 L-17 -4 L-4 -4 L-1 -46 L1 -46 L4 -4 L17 -4 L20 -62Z"/><ellipse cx="-11" cy="-3" rx="10" ry="4"/><ellipse cx="11" cy="-3" rx="10" ry="4"/><rect x="-6" y="-140" width="12" height="12"/><circle cx="0" cy="-152" r="16"/><path d="M-21 -122 Q-30 -96 -6 -92" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -122 Q30 -96 6 -92" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(286 984) scale(1.02)"><path d="M-17 -156 q2 -22 17 -22 q16 0 18 22 q-6 -12 -18 -12 q-11 0 -17 12z"/><path d="M-23 -127 Q-27 -96 -22 -60 L22 -60 Q27 -96 23 -127 Q0 -137 -23 -127Z"/><path d="M-20 -62 L-17 -4 L-4 -4 L-1 -46 L1 -46 L4 -4 L17 -4 L20 -62Z"/><ellipse cx="-11" cy="-3" rx="10" ry="4"/><ellipse cx="11" cy="-3" rx="10" ry="4"/><rect x="-6" y="-140" width="12" height="12"/><circle cx="0" cy="-152" r="16"/><path d="M-21 -122 Q-32 -96 -26 -68" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -122 Q36 -160 36 -200" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(36 -232)"><path d="M-11 0 h22 l-3 34 h-16 Z" fill="url(#beer)"/><path d="M-12 -4 q4 -6 12 -3 q8 -5 12 3 v5 h-24z" fill="#f5eedb"/></g></g><g transform="translate(380 984) scale(1.07)"><path d="M-16 -160 q16 -26 32 0 q-6 -9 -16 -9 q-10 0 -16 9z"/><path d="M14 -158 q14 6 10 30" stroke="#141127" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-23 -127 Q-27 -96 -22 -60 L22 -60 Q27 -96 23 -127 Q0 -137 -23 -127Z"/><path d="M-20 -62 L-17 -4 L-4 -4 L-1 -46 L1 -46 L4 -4 L17 -4 L20 -62Z"/><ellipse cx="-11" cy="-3" rx="10" ry="4"/><ellipse cx="11" cy="-3" rx="10" ry="4"/><rect x="-6" y="-140" width="12" height="12"/><circle cx="0" cy="-152" r="16"/><path d="M-21 -122 Q-30 -96 -24 -68" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -122 Q38 -110 40 -100" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="40" y1="-36" x2="40" y2="-238" stroke="#e9e2cf" stroke-width="3.5" stroke-linecap="round"/><path d="M42 -238 L76 -225 L42 -212 Z" fill="#c9a24b"/></g><g transform="translate(468 984) scale(0.97)"><path d="M-23 -127 Q-27 -96 -22 -60 L22 -60 Q27 -96 23 -127 Q0 -137 -23 -127Z"/><path d="M-20 -62 L-17 -4 L-4 -4 L-1 -46 L1 -46 L4 -4 L17 -4 L20 -62Z"/><ellipse cx="-11" cy="-3" rx="10" ry="4"/><ellipse cx="11" cy="-3" rx="10" ry="4"/><rect x="-6" y="-140" width="12" height="12"/><circle cx="0" cy="-152" r="16"/><path d="M-21 -122 Q-30 -96 -24 -70" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -122 Q50 -132 70 -124" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(546 984) scale(1.0)"><path d="M-18 -162 q18 -22 36 0 h12 v5 h-48z"/><path d="M-23 -127 Q-27 -96 -22 -60 L22 -60 Q27 -96 23 -127 Q0 -137 -23 -127Z"/><path d="M-20 -62 L-17 -4 L-4 -4 L-1 -46 L1 -46 L4 -4 L17 -4 L20 -62Z"/><ellipse cx="-11" cy="-3" rx="10" ry="4"/><ellipse cx="11" cy="-3" rx="10" ry="4"/><rect x="-6" y="-140" width="12" height="12"/><circle cx="0" cy="-152" r="16"/><path d="M-21 -122 Q-34 -112 -46 -126" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -122 Q30 -96 26 -70" fill="none" stroke="#141127" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></g>
 <g><rect x="632" y="946" width="150" height="10" rx="3" fill="#2d2540"/><rect x="644" y="956" width="8" height="34" fill="#2d2540"/><rect x="762" y="956" width="8" height="34" fill="#2d2540"/>
-<path d="M690 908 h28 l-4 38 h-20 Z" fill="url(#beer)"/><path d="M689 904 h30 v8 h-30 Z" fill="#f5eedb"/><line x1="708" y1="912" x2="708" y2="868" stroke="#e9e2cf" stroke-width="2.5"/><path d="M709 866 L727 873 L709 880Z" fill="#c9a24b"/></g>
+<path d="M690 908 h28 l-4 38 h-20 Z" fill="url(#beer)"/><path d="M688 906 q6 -7 15 -3 q9 -6 17 3 v6 h-32z" fill="#f5eedb"/><line x1="708" y1="912" x2="708" y2="866" stroke="#e9e2cf" stroke-width="2.5"/><path d="M709 864 L728 871 L709 878Z" fill="#c9a24b"/>
+<circle cx="604" cy="976" r="6" fill="#f2efe6"/><circle cx="602" cy="974" r="1" fill="#c9c3b3"/><circle cx="606" cy="977" r="1" fill="#c9c3b3"/></g>
 </svg>
-<div class="board" role="img" aria-label="Chalkboard leaderboard for a sample game: Macca leads on 3 under after hole 6 of 9">
-  <div class="bt"><span>Tonight's table</span><span>hole 6 of 9</span></div>
-  <ol>
-    <li><i>1</i><span>Macca</span><b>−3</b></li>
-    <li><i>2</i><span>Tash</span><b>−1</b></li>
-    <li><i>3</i><span>Jess</span><b>E</b></li>
-    <li><i>4</i><span>Big Dave</span><b>+2</b></li>
-    <li><i>5</i><span>Kev</span><b>+4</b></li>
-  </ol>
-</div></div>
-  <p class="cap">Sample game.</p>
-</div>
-
-<div class="in">
-  <section>
-    <h2>How it works</h2>
-    <p>Before the first pub, put in the course: each pub, the drink you're having there, and the par, which is how many sips it should take. Add everyone's names.</p>
-    <p>At each pub, tap + for every sip it takes to finish the drink. The phone keeps a running table, so you always know who's leading and who's shouting the next round.</p>
-  </section>
-
-  <section>
-    <h2>House rules</h2>
-    <p>These are the defaults. Change them, add your own or delete the lot in setup.</p>
-    <ul class="rules">
-      <li><span>Spill your drink</span><b>+1</b></li>
-      <li><span>Toilet break before the hole's done</span><b>+2</b></li>
-      <li><span>Skip a hole</span><b>par +3</b></li>
-      <li><span>Soft drinks</span><b>same par</b></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Our usual course</h2>
-    <p>Fill this in with the pubs you actually do.</p>
-    <div class="course">
-      <div><span>1</span><span>First pub</span><span>drink · par</span></div>
-      <div><span>2</span><span>Second pub</span><span>drink · par</span></div>
-      <div><span>3</span><span>Third pub</span><span>drink · par</span></div>
+    <div class="board" role="img" aria-label="Chalkboard leaderboard for a sample game: Macca leads on 3 under after hole 6 of 9">
+      <div class="bt"><span>Tonight's table</span><span>hole 6 of 9</span></div>
+      <ol><li><i>1</i><span>Macca</span><b>−3</b></li><li><i>2</i><span>Tash</span><b>−1</b></li><li><i>3</i><span>Jess</span><b>E</b></li><li><i>4</i><span>Big Dave</span><b>+2</b></li><li><i>5</i><span>Kev</span><b>+4</b></li></ol>
     </div>
-  </section>
+  </div>
+  <p class="cap">Sample game.</p>
+</section>
 
-  <div class="go"><a class="btn" href="play.html">Start a game</a></div>
-</div>
+<section class="how band" id="how">
+  <div class="in">
+    <div class="head"><h2>Four steps. Then tee off.</h2><p>Set it up at the first pub. It's done before the first round lands.</p></div>
+    <div class="steps">
+      <div class="step"><div class="k">1</div><h3><em>Plan.</em> Pick the pubs.</h3><p>Add the pubs in order, the drink at each one and its par.</p></div>
+      <div class="step"><div class="k">2</div><h3><em>Rope in.</em> Add your mates.</h3><p>Type in everyone's name. One phone keeps score for the whole group.</p></div>
+      <div class="step"><div class="k">3</div><h3><em>Sip.</em> Count every one.</h3><p>Tap + for each sip it takes to finish the drink. Penalties go on as they happen.</p></div>
+      <div class="step"><div class="k">4</div><h3><em>Win.</em> Lowest score takes it.</h3><p>At the last pub, copy the final table straight into the group chat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="two band" id="rules">
+  <div class="in">
+    <div class="head"><h2>Two numbers run the night.</h2></div>
+    <div class="pair">
+      <div class="card g"><h3>Par.</h3><p>How many sips a drink should take. Finish under it and your score drops. Take longer and it climbs.</p>
+        <ul><li><span>Pint</span><b>par 3</b></li><li><span>Schooner</span><b>par 2</b></li><li><span>Shot</span><b>par 1</b></li></ul></div>
+      <div class="card"><h3>Penalties.</h3><p>Strokes added for the classics. Change them, add your own or scrap the lot.</p>
+        <ul><li><span>Spill your drink</span><b>+1</b></li><li><span>Toilet break mid-hole</span><b>+2</b></li><li><span>Skip a hole</span><b>par +3</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat band" id="features">
+  <div class="in">
+    <div class="head"><h2>The phone keeps score.</h2><p>So you can keep your eyes on the bar.</p></div>
+    <div class="grid">
+      <div><h3>Your own course.</h3><p>Any pubs, any drinks, as many holes as the night can handle.</p></div>
+      <div><h3>Big buttons.</h3><p>Built for hole seven, when nobody's typing anything.</p></div>
+      <div><h3>Penalties your way.</h3><p>Set the points for each house rule, including bonuses.</p></div>
+      <div><h3>Skip a hole.</h3><p>Sit one out for par plus three. No pressure.</p></div>
+      <div><h3>Undo.</h3><p>Fat-fingered a sip? Take it back with one tap.</p></div>
+      <div><h3>Results to the chat.</h3><p>Copy the final table and paste it straight to the group.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="care band">
+  <div class="in">
+    <div class="head"><h2>Play it smart.</h2><p>Pub golf is a game, not a dare.</p></div>
+    <div class="grid">
+      <div><h3>Any drink counts.</h3><p>Soft drinks and water keep the same par. Nobody has to drink to play.</p></div>
+      <div><h3>Water between holes.</h3><p>A glass of water at every pub keeps the back nine fun.</p></div>
+      <div><h3>Sort the trip home.</h3><p>Plan a lift or a ride before the first hole, not after the last.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="in">
+    <div class="head"><h2>Before you tee off.</h2></div>
+    <div class="list">
+      <details><summary>Does everyone need to download something?</summary><p>No. Fore Pints runs in the browser. One phone keeps score for the group and gets passed around.</p></details>
+      <details><summary>What if the pub has no signal?</summary><p>Once the page has loaded, scores are saved on the phone running the game, so a patchy connection won't lose them.</p></details>
+      <details><summary>Can we change the rules mid-game?</summary><p>Yes. Change any par, penalty or player at any point in setup.</p></details>
+      <details><summary>How many holes should we play?</summary><p>Nine is the classic. With a big group, pick fewer pubs with short walks between them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="get band">
+  <div class="in"><h2>Grab your mates. Pick the pubs.</h2><p>Free to play. Setup takes about two minutes.</p><a class="btn" href="play.html">Start a game</a></div>
+</section>
 </main>
 
-<footer><div class="in">Fore Pints is free. Play at your own pace, drink water between holes and sort a safe way home.</div></footer>
+<footer><div class="in">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#173a2e"/><rect x="8" y="8" width="104" height="104" rx="16" fill="none" stroke="#c9a24b" stroke-width="3"/><path d="M38 56 H82 L77 96 H43 Z" fill="none" stroke="#c9a24b" stroke-width="6" stroke-linejoin="round"/><path d="M58 88 V24" stroke="#c9a24b" stroke-width="6" stroke-linecap="round"/><path d="M61 22 L86 32 L61 42 Z" fill="#c9a24b"/></svg><span class="word" style="color:var(--green)">Fore Pints</span></a>
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="play.html">Start a game</a></nav>
+  <p class="note">For players of legal drinking age. Know your limits and get home safe.</p>
+</div></footer>
 </body>
 </html>
